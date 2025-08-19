@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.active{
+    border-right: 3px solid red;
+}
+
+main{
+    width: 100%;
+    padding: 20px;
+  }
+
+/* style menu */
+.custom-drawer .ant-drawer-body {
+  background-color: theme('colors.maintybe');/* exemple si maintybe = noir foncé */
+  color: white;
+}
+
+.custom-drawer .ant-drawer-header {
+  background-color: theme('colors.maintybe');/* exemple si maintybe = noir foncé */
+  color: white;
+}
+
+#home{
+    background-color: black;
+    border-bottom-right-radius: 60px;
+    border-bottom-left-radius: 60px;
+}
+
+#projects{
+    background-color: #fafafa;
+    border-bottom-right-radius: 60px;
+    border-bottom-left-radius: 60px;
+}
+
+#about{
+    background-color: #ffff;
+}
+
+#contact{
+    background-color: #fafafa;
+    border-top-right-radius: 60px;
+    border-top-left-radius: 60px;
+}

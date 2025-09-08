@@ -1,0 +1,272 @@
+import { BsMarkdown } from "react-icons/bs";
+import { BsArrowLeftRight, BsLightbulb } from "react-icons/bs";
+import { AiFillCheckCircle } from "react-icons/ai";
+import Navbar from "../../component/navbar/navbar";
+import { useTranslation } from "react-i18next";
+import { useRef, useState } from "react";
+import { HiDownload, HiOutlinePhotograph, HiOutlineShare } from "react-icons/hi";
+import { Button } from "antd";
+import { MdOutlineDeleteOutline, MdOutlineDesignServices, MdOutlineSlowMotionVideo } from "react-icons/md";
+import Employe from "../../component/employe/employe";
+import Footer from "../../component/footer/footer";
+import Resultat from "../../component/resultat/resultat";
+import { CgOptions, CgTime } from "react-icons/cg";
+
+export default function Compression() {
+    /* état de l’onglet actif : "single" ou "multiple"*/
+    const [activeTab, setActiveTab] = useState<"single" | "multiple">("single");
+
+    const [preview, setPreview] = useState<string | null>(null);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+    // Ouvrir le sélecteur de fichiers quand on clique sur le bouton
+    const handleButtonClick = () => {
+        fileInputRef.current?.click();
+    };
+
+    // Gérer le choix du fichier et générer l’aperçu (image)
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setPreview(reader.result as string);
+            };
+            reader.readAsDataURL(file); // conversion image → base64
+        }
+    };
+
+
+    //Transaction
+    const { t } = useTranslation();
+
+    return (
+        <div className="dark:bg-maintyfond transition duration-500">
+            <header id="header" className="pb-[10%] lg:pb-[5%]">
+                <Navbar />
+            </header>
+
+            <section id="debut" className="px-[5%]">
+                <div className="flex justify-center gap-2 rounded-lg pt-[5%] px-[2%]">
+                    <div className="bg-[#fafafa] w-[50%] h-[32vh] rounded-2xl justify-items-center lg:h-[50vh] lg:w-[20%] md:w-[40%] dark:bg-mainty transition duration-500">
+                        <img src="../images/compression/gta.jpg" alt="fond compression d'image/video" className="h-[18vh] w-[90%] rounded-lg mt-[5%] lg:h-[30vh]" />
+                        <p className="text-[10px] font-bold mt-1 ml-[-60%] lg:grid lg:place-content-center lg:text-[14px] lg:ml-[-68%] md:text-[12px] md:ml-[-70%] dark:text-white transition duration-500">MagiPIx</p>
+                        <p className="text-[10px] px-[5%] opacity-70 lg:text-[12px] md:text-[11px] dark:text-[#fafafa] transition duration-500">Téléchargez simplement votre image et obtenez</p>
+                        <table className="mt-1 lg:mx-auto">
+                            <tr className="text-[10px] lg:text-[12px] md:text-[12px] dark:text-[#fafafa] transition duration-500">
+                                <th className="border-r-2 font-semibold px-2">Original</th>
+                                <th className="border-r-2 font-semibold ml-1 px-2">Capacité</th>
+                                <th className="px-2">Type</th>
+                            </tr>
+                            <tr>
+                                <td className="border-r-2 text-green-500 pl-[10%]"><AiFillCheckCircle /></td>
+                                <td className="border-r-2 text-[11px] text-center text-red-500 lg:text-[13px] md:text-[12px] transition duration-500">10 Mo</td>
+                                <td className="text-[11px] text-center text-maintso lg:text-[13px] md:text-[12px] dark:text-[#fafafa] transition duration-500">Jpg</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div className="content-center text-[15px] animate-pulse lg:text-[30px] lg:mx-[3%] md:text-[30px] md:mx-[3%] dark:text-white">
+                        <BsArrowLeftRight />
+                    </div>
+
+                    <div className="bg-[#fafafa] w-[50%] h-[32vh] rounded-2xl justify-items-center lg:h-[50vh] lg:w-[20%] md:w-[40%] dark:bg-mainty transition duration-500">
+                        <img src="../images/compression/gta.jpg" alt="fond compression d'image/video" className="h-[18vh] w-[90%] rounded-lg mt-[5%] lg:h-[30vh]" />
+                        <p className="text-[10px] font-bold mt-1 ml-[-60%] grid lg:place-content-center lg:text-[14px] lg:ml-[-68%] md:text-[12px] md:ml-[-70%] dark:text-white transition duration-500">MagiPIx</p>
+                        <p className="text-[10px] px-[5%] opacity-70 lg:text-[12px] md:text-[11px] dark:text-[#fafafa] transition duration-500">Téléchargez simplement votre image et obtenez</p>
+                        <table className="mt-1 lg:mx-auto">
+                            <tr className="text-[10px] lg:text-[12px] md:text-[12px] dark:text-[#fafafa] transition duration-500">
+                                <th className="border-r-2 font-semibold px-2">Compressé</th>
+                                <th className="border-r-2 font-semibold ml-1 px-2">Capacité</th>
+                                <th className="px-2">Type</th>
+                            </tr>
+                            <tr className="">
+                                <td className="border-r-2 text-green-500 pl-[15%]"><AiFillCheckCircle /></td>
+                                <td className="border-r-2 text-[11px] text-center text-green-500 lg:text-[13px] md:text-[12px]">59 Ko</td>
+                                <td className="text-[11px] text-center text-maintso lg:text-[13px] md:text-[12px] dark:text-[#fafafa]">Jpg</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <h1 className="text-[14px] text-center px-[5%] font-bold text-maintso opacity-70 mt-[4%] lg:mt-[1%] lg:text-[16px] md:mt-[2%] dark:text-white transition duration-500">{t("suppression.titre")} <span className="text-mena">{t("suppression.gratuit")}</span></h1>
+                <h2 className="text-[11px] text-center px-[5%] mt-[1%] opacity-70 lg:text-[12px] lg:mt-0 lg:px-[35%] md:mt-0 md:px-[25%] dark:text-[#fafafa] transition duration-500">{t("suppression.sous_titre")}</h2>
+            </section>
+
+            <section id="corps" className="mt-[5%] px-[5%] opacity-70 lg:mt-[2%] md:mt-[-2%]">
+                {/* Onglets */}
+                <div className="flex justify-center space-x-[2%] mb-6 transition duration-300 mt-[4vh]">
+                    <button
+                        className={`pb-2 ${activeTab === "single"
+                            ? "text-mena border-b-2 border-mena font-bold transition duration-300 text-[12px] lg:text-[15px]"
+                            : "text-black opacity-65 font-bold hover:text-gray-700 transition duration-300 text-[12px] lg:text-[15px] dark:text-white "
+                            }`}
+                        onClick={() => setActiveTab("single")}
+                    >
+                        {t("suppression.images")}
+                    </button>
+
+                    <div className="text-black opacity-40 dark:text-white transition duration-500">|</div>
+
+                    <button
+                        className={`pb-2 ${activeTab === "multiple"
+                            ? "text-mena font-bold border-b-2 border-red-500 text-[12px] lg:text-[15px]"
+                            : "text-black opacity-65 hover:text-gray-700 font-bold text-[12px] lg:text-[15px] dark:text-white"
+                            }`}
+                        onClick={() => setActiveTab("multiple")}
+                    >
+                        {t("suppression.videos")}
+                    </button>
+                </div>
+
+                {/* Contenu selon l’onglet */}
+                {activeTab === "single" && (
+                    <>
+                        <div className="flex space-x-1 md:space-x-3">
+                            <div className="w-full h-full">
+                                <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
+                                    {preview ? (
+                                        <img src={preview} alt="Aperçu" className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    ) : (
+                                        <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
+                                    )}
+                                </div>
+
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    ref={fileInputRef}
+                                    style={{ display: "none" }}
+                                    onChange={handleFileChange}
+                                />
+
+                                <div className="flex space-x-1">
+                                    <Button
+                                        className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
+                                        onClick={handleButtonClick}
+                                    >
+                                        + {t("suppression.addImage")}
+                                    </Button>
+                                    <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
+                                        <MdOutlineDeleteOutline className="" />
+                                    </Button>
+                                </div>
+                            </div>
+
+                            <div className="w-full">
+                                <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
+                                    <HiOutlinePhotograph className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
+                                </div>
+
+                                <div className="flex space-x-2 lg:ml-[2%]">
+                                    <Button className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                        <HiDownload className="hidden lg:block" />
+                                        {t("suppression.download")}
+                                    </Button>
+                                    <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 dark:border-none">
+                                        <HiOutlineShare />
+                                    </Button>
+                                </div>
+                            </div>
+                        </div>
+                    </>
+
+                )}
+
+                {activeTab === "multiple" && (
+                    <>
+                        <div className="flex space-x-1 md:space-x-3">
+                            <div className="w-full h-full">
+                                <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
+                                    {preview ? (
+                                        <video src={preview} className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    ) : (
+                                        <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
+                                    )}
+                                </div>
+
+
+                                <input
+                                    type="file"
+                                    accept="video/*"
+                                    ref={fileInputRef}
+                                    style={{ display: "none" }}
+                                    onChange={handleFileChange}
+                                />
+
+
+                                <div className="flex space-x-1">
+                                    <Button
+                                        className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
+                                        onClick={handleButtonClick}
+                                    >
+                                        + {t("suppression.addVideo")}
+                                    </Button>
+                                    <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
+                                        <MdOutlineDeleteOutline className="" />
+                                    </Button>
+                                </div>
+                            </div>
+
+                            <div className="w-full">
+                                <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
+                                    <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
+                                </div>
+
+                                <div className="flex space-x-2 lg:ml-[2%]">
+                                    <Button className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                        <HiDownload className="hidden lg:block" />
+                                        {t("suppression.download")}
+                                    </Button>
+                                    <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] transition duration-500 dark:bg-mainty dark:border-none dark:text-white ">
+                                        <HiOutlineShare />
+                                    </Button>
+                                </div>
+                            </div>
+                        </div>
+                    </>
+                )}
+
+                {/* Extrait d'image ou video selon l'onglet */}
+                {activeTab === "single" && (
+                    <div className="mt-3 lg:mt-[2%] md:mt-[5%]">
+                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500"> {t("suppression.tryPhotos")}</p>
+                        <div className="w-full justify-center  mt-2 flex space-x-1 py-1 px-1">
+                            <img src="../images/compression/comp2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 1" />
+                            <img src="../images/compression/comp3.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 2" />
+                            <img src="../images/compression/compression2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 3" />
+                        </div>
+                    </div>
+                )}
+
+                {activeTab === "multiple" && (
+                    <div className="mt-3 lg:mt-[2%] md:mt-[5%]">
+                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500"> {t("suppression.tryVideos")}</p>
+                        <div className="w-full justify-center  mt-2 flex space-x-1 py-1 px-1">
+                            <img src="../images/compression/comp2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'video, video 1" />
+                            <img src="../images/compression/comp3.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'video, video 2" />
+                            <img src="../images/compression/compression2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'video, video 3" />
+                        </div>
+                    </div>
+                )}
+            </section>
+
+            <section id="resultat" className="mt-[10%] px-[5%] lg:mt-[3%] mb-[10%] lg:mb-[3%] md:mt-[8%] md:mb-[0%]">
+                <p className="text-[12px] font-bold lg:text-[14px] dark:text-white opacity-70 lg:text-center transition duration-500">{t("suppression.aboutResult")}</p>
+                <div className="w-[25%] bg-maintyfond rounded-full h-[0.3vh] opacity-70 mb-[2vh] md:w-[10%] dark:bg-white lg:hidden"></div>
+                <p className="text-[10px] lg:text-center lg:mt-2 lg:text-[12px] lg:px-[25%] lg:opacity-70 md:-mt-2 dark:text-[#fafafa] transition duration-500">{t("suppression.description")}</p>
+
+                <div className="mt-[2%] grid grid-cols-2 gap-3 lg:grid-cols-4 lg:px-[15%] lg:mt-[-8%] lg:gap-3 lg:mb-[-8%] md:px-[15%] md:py-[10%] md:mt-[-5%] transition duration-500">
+                    <Resultat icon={<BsMarkdown />} title={t("compression.features.title")} description={t("compression.features.description")} iconBg="#f2f67e" iconColor="#84880a" footerColor="#f2f67e" />
+                    <Resultat icon={<CgTime />} title={t("compression.features.title1")} description={t("compression.features.description1")} iconBg="#94d39f" iconColor="#0e9e26" footerColor="#94d39f" />
+                    <Resultat icon={<MdOutlineDesignServices />} title={t("compression.features.title2")} description={t("compression.features.description2")} iconBg="#959dcb" iconColor="#455ad2" footerColor="#959dcb" />
+                    <Resultat icon={<CgOptions />} title={t("compression.features.title3")} description={t("compression.features.description3")} iconBg="#c778d2" iconColor="#8f13a0" footerColor="#c778d2" />
+                </div>
+            </section>
+
+            <footer id="footer">
+                <Employe />
+                <Footer />
+            </footer>
+        </div>
+    )
+}

@@ -1,0 +1,163 @@
+{
+  "menu": {
+    "home": "Home",
+    "removeBg": "Remove background",
+    "compress": "Compression",
+    "convert": "Format conversion",
+    "optimize": "Web optimization",
+    "about": "About"
+  },
+  "contact": {
+    "titre": "An idea, a question?",
+    "sous_titre": "Write to us, we will answer you clearly",
+    "newslettrer": "Subscribe to our newsletter",
+    "envoyer": "Send"
+  },
+  "slogan": "Transform your images as if by magic",
+  "description": "To ensure transparency and security, we present here the legal information, the terms of use, and our privacy policy",
+  "metion": {
+    "titre": "Legal Notice",
+    "editeur": "Site Publisher",
+    "hebergement": "Hosting",
+    "propriete": "Intellectual Property",
+    "donnees": "Personal Data"
+  },
+  "condition": {
+    "titre": "Terms of Use",
+    "objet": "Purpose and modification of the Terms",
+    "acces": "Access to Services",
+    "utilisation": "Authorized Use",
+    "fichies": "Ownership of Uploaded Files",
+    "responsabilite": "Liability"
+  },
+  "politique": {
+    "titre": "Privacy Policy",
+    "editeur": "Site Publisher",
+    "hebergement": "Hosting",
+    "propriete": "Intellectual Property",
+    "donnees": "Personal Data"
+  },
+  "propos": {
+    "titre": "About",
+    "introduction": "Introduction",
+    "but": "Purpose of MagiPix"
+  },
+  "ENPLOYE": "ENPLOYE",
+  "employe": {
+    "titre": "Optimize your visuals, simplify your work",
+    "description": "Whether you manage an e-commerce site, an advertising campaign, or a social media presence, our platform helps you produce visuals adapted to every screen format, fast to load, and professional"
+  },
+  "ACCEUIL": "ACCEUIL",
+  "sections": {
+    "suppression": {
+      "title": "Background Removal",
+      "short": "Remove the background from your images and videos in one click. Get clean, modern, and ready-to-use visuals.",
+      "long": "Background removal allows you to highlight only what matters in your images and videos. Create clean and professional visuals in seconds, without any technical skills. Perfect for your e-commerce products, presentations, or advertising campaigns.",
+      "qualities": [
+        "Performance",
+        "Clarity",
+        "Optimization"
+      ]
+    },
+    "compression": {
+      "title": "Image/Video Compression",
+      "short": "Reduce the size of your images and videos without losing quality. Save time and storage space.",
+      "long": "Image and video compression reduces the size of your files while preserving their quality. This gives you lighter visuals that are faster to share and load. Perfect for improving your website performance and saving storage space.",
+      "qualities": [
+        "Performance",
+        "Lightweight",
+        "Quality"
+      ]
+    },
+    "conversion": {
+      "title": "Format Conversion",
+      "short": "Convert your images and videos into any desired format. Simplicity and compatibility guaranteed.",
+      "long": "Format conversion allows you to adapt your files to any use. Easily transform your images and videos into formats compatible with your tools. Perfect for ensuring smooth distribution on any platform.",
+      "qualities": [
+        "Compatibility",
+        "Flexibility",
+        "Capacity"
+      ]
+    },
+    "optimisation": {
+      "title": "Web Optimization",
+      "short": "Optimize your media for ultra-fast loading. Deliver a better experience to your visitors.",
+      "long": "Optimization makes your images and videos perfectly adapted for the web. They load faster without losing sharpness, ensuring smooth navigation. Perfect for boosting SEO and providing a better user experience.",
+      "qualities": [
+        "Responsive",
+        "Automatic",
+        "Efficient"
+      ]
+    },
+    "qualites": {
+      "Performance": "Performance",
+      "Clarte": "Clarity",
+      "Capacite": "Ability",
+      "Légèreté": "Levity",
+      "Qualité": "Quality",
+      "Compatibilité": "Compatibility",
+      "Flexibilité": "Flexibility",
+      "Capacité": "Capacity",
+      "Responsive": "Responsive",
+      "Automatique": "Automatic",
+      "Efficace": "Efficient"
+    }
+  },
+  "cta": "Start your project",
+
+   "SUPPRESSION D'ARRIERE PLAN": "SUPPRESSION D'ARRIERE PLAN",
+  "suppression": {
+    "titre": "Remove the background from any image or video ",
+    "gratuit":"for free",
+    "sous_titre":"Simply upload your image and get a clean and precise result in seconds.",
+    "images": "One or more images",
+    "videos": "One or more videos",
+    "addImage": "Add image",
+    "addVideo": "Add video",
+    "download": "Download",
+    "tryPhotos": "Try with your photos:",
+    "tryVideos": "Try with your videos:",
+    "aboutResult": "About the result",
+    "description": "Simply upload your image and get a clean and precise result in seconds. Instantly remove the background from your images with no technical skills required.",
+    "features":{
+      "title": "Isolation",
+      "description": "Isolation of the main subject. The main subject is preserved, the background removed.",
+      "title1":"Simplicity",
+      "description1":"Simplicity and time saving. No need for a studio or neutral background",
+      "title2":"Applications",
+      "description2":"Fields of application. Used in e-commerce, design and advertising",
+      "title3":"Optimization",
+      "description3":"Final optimized result. Clean output, reusable anywhere."
+    }    
+  },
+
+  "COMPRESSION D'IMAGE ET DE VIDEO":"COMPRESSION D'IMAGE ET DE VIDEO",
+  "compression": {
+    "title":"Compress any image or video",
+    "features":{
+      "title": "Reduction",
+      "description": "Efficient image compression. File size is reduced without visible quality loss.",
+      "title1":"Speed",
+      "description1":"Instant processing. Images are compressed within seconds",
+      "title2":"Usage",
+      "description2":"Useful for web and mobile applications to speed up loading times.",
+      "title3":"Optimization",
+      "description3":"Lighter files, optimized for SEO and better user experience"
+    }
+  },
+
+  "CONVERSION DU FORMAT":"CONVERSION DU FORMAT",
+  "conversion":{
+    "title":"Change any image or video format",
+    "features":{
+      "title": "Compatibility",
+      "description": "Convert files into multiple formats for universal playback",
+      "title1":"Simplicity",
+      "description1":"Quick and easy transformation, without complex tools or technical skills",
+      "title2":"Applications",
+      "description2":"Useful for the web, presentations, e-commerce, and sharing across different platforms",
+      "title3":"Optimization",
+      "description3":"Formats adapted to reduce size, improve quality, and ensure better distribution.."
+    }
+  }
+}

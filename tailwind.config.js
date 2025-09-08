@@ -8,10 +8,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        "maintybe" : "#1C1C1C",
-        "maintykely": "#2c2c2c",
-        "fotsykely": "fafafa",
-        "maintymatroka": "#5A5A5A"
+        "maintso" : "#0C3229", //arahana opacity 70
+        "maintyfond": "#1A1A1A",
+        "mainty": "#2F2F2F", //arahana opacity 70
+        "fotsy": "#FAFAFA", //arahana opacity 70
+        "mena": "#F74545" //arahana opacity 70
       },
       keyframes: {
         'slide-down-up':{

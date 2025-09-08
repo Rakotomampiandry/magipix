@@ -1,0 +1,152 @@
+{
+    "NAVBAR":"NAVBAR",
+    "menu": {
+        "home": "Accueil",
+        "removeBg": "Suppression fond",
+        "compress": "Compression",
+        "convert": "Conversion format",
+        "optimize": "Optimisation web",
+        "about": "À propos"
+    },
+
+    "FOOTER":"FOOTER",
+    "contact": {
+        "titre": "Une idée, une question ?",
+        "sous_titre": "Écrivez-nous, on vous répond en un clair",
+        "newslettrer":"S’abonner à notre newsletter",
+        "envoyer": "Envoyer"
+    },
+    "slogan": "Transformez vos images comme par magie",
+    "description":"Pour garentir transparence et sécurité , nous vous presente ici les informations légales, les règles d’utilisation et notre politique de confidentialité",
+    "metion": {
+        "titre":"Mention légal",
+        "editeur":"Editeur du site",
+        "hebergement":"Hébergement",
+        "propriete":"Propriété intellectuelle",
+        "donnees":"Données personnelles"
+    },
+    "condition": {
+        "titre":"Condition d'utilisation",
+        "objet":"Objet et mofication des CGU",
+        "acces":"Accès aux services",
+        "utilisation":"Utilisation autorisé",
+        "fichies":"Propriété des fichies envoyés",
+        "responsabilite":"Responsabilité"
+    },
+    "politique": {
+        "titre":"Politique de confidentialité",
+        "editeur":"Editeur du site",
+        "hebergement":"Hébergement",
+        "propriete":"Propriété intellectuelle",
+        "donnees":"Données personnelles"
+    },
+    "propos": {
+        "titre":"A propos",
+        "introduction":"Introduction",
+        "but":"But du magipix"
+    },
+
+    "ENPLOYE":"ENPLOYE",
+    "employe": {
+        "titre": "Optimisez vos visuels, simplifiez votre travail",
+        "description": "Que vous gériez un site e-commerce, une campagne publicitaire ou une présence sur les réseaux sociaux, notre plateforme vous aide à produire des visuels adaptés à chaque format d’écran, rapides à charger et professionnels"
+    },
+
+    "ACCEUIL":"ACCEUIL",
+    "sections": {
+    "suppression": {
+      "title": "Suppression d'arrière plan",
+      "short": "Supprimez l’arrière-plan de vos images et vidéos en un clic. Obtenez des visuels nets, modernes et prêts à l’usage.",
+      "long": "La suppression d’arrière-plan vous permet de mettre en valeur uniquement ce qui compte dans vos images et vidéos. Créez des visuels propres et professionnels en quelques secondes, sans compétences techniques. Idéal pour vos produits e-commerce, vos présentations ou vos campagnes publicitaires.",
+      "qualities": ["Performance", "Clarté", "Optimisation"]
+    },
+    "compression": {
+      "title": "Compression d'image/video",
+      "short": "Réduisez la taille de vos images et vidéos sans perdre en qualité. Gagnez du temps et économisez de l’espace.",
+      "long": "La compression d’images et de vidéos réduit la taille de vos fichiers tout en préservant leur qualité. Vous obtenez ainsi des visuels plus légers, rapides à partager et à charger. Idéal pour améliorer la performance de vos sites web et économiser de l’espace de stockage.",
+      "qualities": ["Performance", "Légèreté", "Qualité"]
+    },
+    "conversion": {
+      "title": "Conversion du format",
+      "short": "Convertissez vos images et vidéos en tout format souhaité. Simplicité et compatibilité garanties à 100%.",
+      "long": "La conversion de formats vous permet d’adapter vos fichiers à tous les usages. Transformez facilement vos images et vidéos en formats compatibles avec vos outils. Idéal pour garantir une diffusion sans contrainte, peu importe la plateforme.",
+      "qualities": ["Compatibilité", "Flexibilité", "Capacité"]
+    },
+    "optimisation": {
+      "title": "Optimisation web",
+      "short": "Optimisez vos média pour un chargement ultra-rapide. Offrez une meilleure expérience à vos visiteurs.",
+      "long": "L’optimisation rend vos images et vidéos parfaitement adaptées au web. Elles se chargent plus vite, sans perte de netteté, pour une navigation fluide. Idéal pour booster le référencement et offrir une meilleure expérience utilisateur.",
+      "qualities": ["Responsive", "Automatique", "Efficace"]
+    },
+    "qualites": {
+      "Performance":"Performance",
+      "Clarte":"Clarté",
+      "Capacite":"Capacité",
+      "Légèreté":"Légèreté",
+      "Qualité":"Qualité",
+      "Compatibilité":"Compatibilité",
+      "Flexibilité":"Flexibilité",
+      "Capacité":"Capacité",
+      "Responsive":"Responsive",
+      "Automatique":"Automatique",
+      "Efficace":"Efficace"
+    }
+  },
+  "cta": "Démarrer votre projet",
+
+  "SUPPRESSION D'ARRIERE PLAN": "SUPPRESSION D'ARRIERE PLAN",
+  "suppression": {
+    "titre": "Supprimez l’arrière-plan de n’importe quelle image ou vidéo",
+    "gratuit":"gratuitement",
+    "sous_titre":"Téléchargez simplement votre image et obtenez un résultat propre et précis en quelques secondes",
+    "images": "Une ou plusieurs images",
+    "videos": "Une ou plusieurs vidéos",
+    "addImage": "Ajouter image",
+    "addVideo": "Ajouter vidéo",
+    "download": "Télécharger",
+    "tryPhotos": "Essayer avec ses photos:",
+    "tryVideos": "Essayer avec ses vidéos:",
+    "aboutResult": "À propos du résultat",
+    "description": "Téléchargez simplement votre image et obtenez un résultat propre et précis en quelques secondes. Supprimez instantanément l’arrière-plan de vos images, sans compétences techniques.",
+    "features":{
+      "title": "Isolation",
+      "description": "Isolation du sujet principal. Le sujet principal est conservé, le décor supprimé.",
+      "title1":"Simplicité",
+      "description1":"Simplicité et gain de temps. Pas besoin de studio ni de fond neutre",
+      "title2":"Applications",
+      "description2":"Domaines d’application. Utilisé en e-commerce, design et publicité.",
+      "title3":"Optimisation",
+      "description3":"Résultat final optimisé. Résultat net et réutilisable partout."
+    } 
+  },
+
+  "COMPRESSION D'IMAGE ET DE VIDEO":"COMPRESSION D'IMAGE ET DE VIDEO",
+  "compression": {
+    "title":"Compressez n’importe quelle image ou vidéo",
+    "features":{
+      "title": "Réduction",
+      "description": "Compression efficace des images. La taille du fichier est réduite sans perte visible de qualité.",
+      "title1":"Rapidité",
+      "description1":"Traitement instantané. Les images sont compressées en quelques secondes",
+      "title2":"Utilisation",
+      "description2":"Pratique pour le web et les applications mobiles, afin d’accélérer le chargement",
+      "title3":"Optimisation",
+      "description3":"Fichiers plus légers, adaptés au référencement et à une meilleure expérience utilisateur"
+    }
+  },
+  
+  "CONVERSION DU FORMAT":"CONVERSION DU FORMAT",
+  "conversion":{
+    "title":"Changez n’importe quel format d’image ou de vidéo",
+    "features":{
+      "title": "Compatibilité",
+      "description": "Conversion des fichiers en plusieurs formats pour une lecture universelle",
+      "title1":"Simplicité",
+      "description1":"Transformation rapide et facile, sans outils complexes ni compétences techniques",
+      "title2":"Applications",
+      "description2":"Utile pour le web, les présentations, le e-commerce et le partage sur différents supports.",
+      "title3":"Optimisation",
+      "description3":"Formats adaptés pour réduire la taille, améliorer la qualité et assurer une meilleure diffusion."
+    }
+  }
+}

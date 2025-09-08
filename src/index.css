@@ -14,33 +14,18 @@ main{
 
 /* style menu */
 .custom-drawer .ant-drawer-body {
-  background-color: theme('colors.maintybe');/* exemple si maintybe = noir foncé */
-  color: white;
+  background-color: #fafafa;
+  color: theme('colors.maintso');
 }
 
 .custom-drawer .ant-drawer-header {
-  background-color: theme('colors.maintybe');/* exemple si maintybe = noir foncé */
-  color: white;
+  background-color: #fafafa;
+  color: theme('colors.maintso')
 }
 
-#home{
-    background-color: black;
-    border-bottom-right-radius: 60px;
-    border-bottom-left-radius: 60px;
-}
-
-#projects{
-    background-color: #fafafa;
-    border-bottom-right-radius: 60px;
-    border-bottom-left-radius: 60px;
-}
-
-#about{
-    background-color: #ffff;
-}
-
-#contact{
-    background-color: #fafafa;
-    border-top-right-radius: 60px;
-    border-top-left-radius: 60px;
+/* style sombre */
+:where(.dark) .custom-drawer .ant-drawer-body,
+:where(.dark) .custom-drawer .ant-drawer-header {
+  background-color: #1A1A1A; 
+  color: #fafafa;
 }

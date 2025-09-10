@@ -114,11 +114,11 @@ export function Detail2({ imageUrl2, ouvert, ferme, save, onPreview2 }: DetailMo
                 className="dark:bg-maintyfond"
                 width={modalWidth}
             >
-                <div className="rounded-md h-[45vh] mt-[10%] lg:h-[60vh] md:h-[57vh]">
+                <div className="rounded-md h-[45vh] mt-[10%] lg:h-[65vh] md:h-[57vh]">
                     <div className="">
                         <div
-                            className={`transition-all duration-700 ease-in-out rounded-xl ${showPreview2 ? "bg-[#fafafa] scale-95" : "bg-[url('../images/autre/fonde.png')] bg-cover bg-center scale-90"
-                                } h-[37vh] lg:h-[54vh] md:h-[53vh]`}
+                            className={`transition-all duration-700 ease-in-out rounded-xl ${showPreview2 ? "bg-[#fafafa] scale-95 dark:bg-mainty" : "bg-[url('../images/autre/fonde.png')] bg-cover bg-center scale-90"
+                                } h-[37vh] lg:h-[60vh] md:h-[53vh]`}
                         >
                             <img
                                 src={showPreview2 && onPreview2 ? onPreview2 : imageUrl2}
@@ -127,7 +127,6 @@ export function Detail2({ imageUrl2, ouvert, ferme, save, onPreview2 }: DetailMo
                             />
                         </div>
                     </div>
-
                     <BouttonTelechargement save={save} compare2={togglePreview2}/>
                 </div>
             </Modal>

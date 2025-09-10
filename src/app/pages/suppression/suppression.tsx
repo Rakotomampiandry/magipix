@@ -150,7 +150,7 @@ export default function Supression() {
 
                             <div className="flex space-x-1 opacity-75">
                                 <Button onClick={handleButtonClick} className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500">
-                                    + Ajouter image
+                                    + {t("suppression.addImage")}
                                 </Button>
                                 <Button
                                     onClick={() => {
@@ -201,7 +201,8 @@ export default function Supression() {
 
                             <div className="flex space-x-1 lg:ml-[2%] opacity-75">
                                 <Button onClick={handleDownload} disabled={!result} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
-                                    <HiDownload className="hidden lg:block" /> Télécharger
+                                    <HiDownload className="hidden lg:block" />
+                                    {t("suppression.download")}
                                 </Button>
                                 <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
                                     <HiOutlineShare />

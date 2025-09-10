@@ -29,3 +29,9 @@ main{
   background-color: #1A1A1A; 
   color: #fafafa;
 }
+
+/* mode sonbre detail modal */
+.dark .ant-modal-content {
+  background-color: theme('colors.maintyfond') !important; /* bg-gray-900 */
+  color: white !important;
+}

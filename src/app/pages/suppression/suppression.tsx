@@ -1,4 +1,4 @@
-import { MdOutlineDeleteOutline } from "react-icons/md"; 
+import { MdOutlineDeleteOutline } from "react-icons/md";
 import { HiDownload } from "react-icons/hi";
 import { CgOptions } from "react-icons/cg";
 import { MdOutlineDesignServices } from "react-icons/md";
@@ -7,7 +7,7 @@ import { BsLightbulb } from "react-icons/bs";
 import { MdOutlineSlowMotionVideo } from "react-icons/md";
 import { HiOutlinePhotograph } from "react-icons/hi";
 import { HiOutlineShare } from "react-icons/hi";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Navbar from "../../component/navbar/navbar";
 import { Button } from "antd";
 import Resultat from "../../component/resultat/resultat";
@@ -15,17 +15,32 @@ import Employe from "../../component/employe/employe";
 import Footer from "../../component/footer/footer";
 import { useTranslation } from "react-i18next";
 import { removeBg } from "../../api/image/suppression/apiImageSuppression";
+import Detail, { Detail2 } from "../../component/modal/detail";
 
 export default function Supression() {
-    const [activeTab, setActiveTab] = useState<"single" | "multiple">("single");
 
-    const [preview, setPreview] = useState<string | null>(null);
-    const [result, setResult] = useState<string | null>(null); // image traitée
     const [file, setFile] = useState<File | null>(null);
+    useEffect(() => {
+        if (file) handleRemoveBg();
+    }, [file]);
+
+    // declaration du variable
+    const [activeTab, setActiveTab] = useState<"single" | "multiple">("single");
+    const [preview, setPreview] = useState<string | null>(null);
+    const [result, setResult] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-    const handleButtonClick = () => fileInputRef.current?.click();
+    // modal detail image
+    const [open, setOpen] = useState(false);
+    const [selectedImage, setSelectedImage] = useState("");
+    const [ouvert, setOuvert] = useState(false)
+    const [selectedImage2, setSelectedImage2] = useState("")
 
+    //Transaction
+    const { t } = useTranslation();
+
+    //IMAGES
+    const handleButtonClick = () => fileInputRef.current?.click();
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFile = event.target.files?.[0];
         if (selectedFile) {
@@ -43,24 +58,33 @@ export default function Supression() {
     const handleRemoveBg = async () => {
         if (!file) return;
         try {
-            const response = await removeBg(file); // axios post vers /images/remove-bg
-            // Supposons que backend renvoie le chemin dans static : /static/result.png
+            const response = await removeBg(file);
             setResult(`http://127.0.0.1:8000${response.file_path}`);
+            console.log("file_path:", response.file_path);
         } catch (err) {
             console.error("Erreur suppression fond:", err);
         }
     };
 
+    // telecharge image apres action de suppression bg
     const handleDownload = () => {
         if (!result) return;
-        const link = document.createElement("a");
-        link.href = result;
-        link.download = "image_sans_fond.png";
-        link.click();
+
+        fetch(result)
+            .then(res => res.blob())
+            .then(blob => {
+                const link = document.createElement("a");
+                link.href = window.URL.createObjectURL(blob);
+                link.download = "image_sans_fond.png";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(link.href);
+            })
+            .catch(err => console.error("Erreur téléchargement:", err));
     };
 
-    //Transaction
-    const { t } = useTranslation();
+    //VIDEO
 
     return (
         <div className=" dark:bg-maintyfond transition duration-500">
@@ -74,9 +98,9 @@ export default function Supression() {
                 <h2 className="text-[11px] text-center px-[5%] mt-[1%] opacity-70 lg:text-[12px] lg:mt-0 lg:px-[35%] md:mt-0 md:px-[25%] dark:text-[#fafafa] transition duration-500">{t("suppression.sous_titre")}</h2>
             </section>
 
-            <section id="corps" className="mt-[5%] px-[5%] opacity-70 lg:mt-[2%] md:mt-[-2%]">
+            <section id="corps" className="mt-[5%] px-[5%] lg:mt-[2%] md:mt-[-2%]">
                 {/* Onglets */}
-                <div className="flex justify-center space-x-[2%] mb-6 transition duration-300 mt-[4vh]">
+                <div className="flex justify-center space-x-[2%] mb-6 transition duration-300 mt-[4vh] opacity-70">
                     <button
                         className={`pb-2 ${activeTab === "single"
                             ? "text-mena border-b-2 border-mena font-bold transition duration-300 text-[12px] lg:text-[15px]"
@@ -107,7 +131,16 @@ export default function Supression() {
                         <div className="w-full h-full">
                             <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
                                 {preview ? (
-                                    <img src={preview} alt="Aperçu" className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    <div>
+                                        <img
+                                            src={preview}
+                                            alt="Aperçu" className="cursor-pointer object-contain w-full h-[20vh] lg:h-[32vh]"
+                                            onClick={() => {
+                                                setSelectedImage(preview);
+                                                setOpen(true);
+                                            }}
+                                        />
+                                    </div>
                                 ) : (
                                     <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                 )}
@@ -115,37 +148,69 @@ export default function Supression() {
 
                             <input type="file" accept="image/*" ref={fileInputRef} style={{ display: "none" }} onChange={handleFileChange} />
 
-                            <div className="flex space-x-1">
-                                <Button onClick={handleButtonClick} className="...">
+                            <div className="flex space-x-1 opacity-75">
+                                <Button onClick={handleButtonClick} className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500">
                                     + Ajouter image
                                 </Button>
-                                <Button onClick={handleRemoveBg} disabled={!file} className="...">
-                                    Supprimer fond
-                                </Button>
-                                <Button className="...">
+                                <Button
+                                    onClick={() => {
+                                        setPreview("");
+                                        setResult("")
+                                        setSelectedImage("");
+                                    }}
+                                    className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
                                     <MdOutlineDeleteOutline />
                                 </Button>
                             </div>
+
+                            {/* Modal image */}
+                            <Detail
+                                imageUrl={selectedImage}
+                                open={open}
+                                onClose={() => setOpen(false)}
+                                action={handleButtonClick}
+                                onPreview={result ?? selectedImage}
+                                ondelete={() => {
+                                    setPreview("");
+                                    setResult("")
+                                    setSelectedImage("");
+                                }
+                                }
+                            />
                         </div>
 
                         {/* Résultat */}
                         <div className="w-full">
                             <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
                                 {result ? (
-                                    <img src={result} alt="Résultat" className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    <img
+                                        src={result}
+                                        alt="Résultat" className="object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer"
+                                        onClick={() => {
+                                            setSelectedImage2(result);
+                                            setOuvert(true)
+                                        }}
+                                    />
                                 ) : (
                                     <HiOutlinePhotograph className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
                                 )}
                             </div>
 
-                            <div className="flex space-x-1 lg:ml-[2%]">
-                                <Button onClick={handleDownload} disabled={!result} className="...">
+                            <div className="flex space-x-1 lg:ml-[2%] opacity-75">
+                                <Button onClick={handleDownload} disabled={!result} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                     <HiDownload className="hidden lg:block" /> Télécharger
                                 </Button>
-                                <Button className="...">
+                                <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
                                     <HiOutlineShare />
                                 </Button>
                             </div>
+
+                            <Detail2
+                                imageUrl2={selectedImage2}
+                                ouvert={ouvert}
+                                ferme={() => setOuvert(false)}
+                                save={handleDownload}
+                            />
                         </div>
                     </div>
                 )}
@@ -162,7 +227,6 @@ export default function Supression() {
                                     )}
                                 </div>
 
-
                                 <input
                                     type="file"
                                     accept="videos/*"
@@ -172,15 +236,15 @@ export default function Supression() {
                                 />
 
 
-                               <div className="flex space-x-1">
+                                <div className="flex space-x-1">
                                     <Button
                                         className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
-                                        onClick={handleButtonClick}
+                                    // onClick={handleButtonClick}
                                     >
                                         + {t("suppression.addVideo")}
                                     </Button>
                                     <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
-                                        <MdOutlineDeleteOutline className=""/>
+                                        <MdOutlineDeleteOutline className="" />
                                     </Button>
                                 </div>
                             </div>
@@ -191,7 +255,7 @@ export default function Supression() {
                                 </div>
 
                                 <div className="flex space-x-2 ml-[2%]">
-                                     <Button className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                    <Button className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                         <HiDownload className="hidden lg:block" />
                                         {t("suppression.download")}
                                     </Button>

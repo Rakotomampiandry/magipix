@@ -1,0 +1,98 @@
+import { Grid, Modal } from "antd";
+import Boutton, { BouttonTelechargement } from "../boutton/boutton";
+import { useEffect, useState } from "react";
+
+interface DetailModalProps {
+    imageUrl: string; // l’image à afficher
+    open: boolean;
+    onPreview: string;
+    action: () => void;
+    onClose: () => void;
+    ondelete: () => void;
+}
+
+interface DetailModalProps2 {
+    imageUrl2: string; // l’image à afficher
+    ouvert: boolean;
+    save: () => void;
+    ferme: () => void;
+}
+
+const { useBreakpoint } = Grid; // pour controler le responsive du modal
+
+export default function Detail({ imageUrl, open, onClose, action, ondelete, onPreview }: DetailModalProps) {
+    const screens = useBreakpoint();
+    const modalWidth = screens.lg ? 400 : screens.sm ? 500 : "90%";
+    const [localImage, setLocalImage] = useState(imageUrl);
+    const [showPreview, setShowPreview] = useState(false);
+
+    // ⚡ chaque fois que le modal s'ouvre ou que l'image change, on reset
+    useEffect(() => {
+        if (open) {
+            setLocalImage(imageUrl);
+        }
+    }, [imageUrl, open]);
+
+    useEffect(() => {
+        // reset l’état quand le modal s’ouvre ou quand l’image change
+        if (open) {
+            setShowPreview(false);
+        }
+    }, [imageUrl, open]);
+
+    const togglePreview = () => {
+        if (onPreview) {
+            setShowPreview((prev) => !prev);
+        }
+    };
+
+    return (
+        <div>
+            <Modal
+                title=""
+                open={open}
+                onCancel={onClose}
+                footer={null}
+                className="dark:bg-maintyfond"
+                width={modalWidth}
+            >
+                <div className="h-[45vh] mt-[10%] lg:h-[65vh] md:h-[60vh]">
+                    <img
+                        src={showPreview && onPreview ? onPreview : imageUrl}
+                        alt="aperçu"
+                        className="w-[70vh] h-[40vh] px-[5%] py-[5%] rounded-md object-contain lg:h-[60vh] md:h-[55vh]"
+                    />
+                    <Boutton action={action} ondelete={ondelete} compare={togglePreview}/>
+                </div>
+            </Modal>
+        </div>
+    )
+}
+
+
+export function Detail2({ imageUrl2, ouvert, ferme, save }: DetailModalProps2) {
+    const screens = useBreakpoint();
+    const modalWidth = screens.lg ? 400 : screens.sm ? 500 : "90%";
+
+    return (
+        <div>
+            <Modal
+                title=""
+                open={ouvert}
+                onCancel={ferme}
+                footer={null}
+                className="dark:bg-maintyfond"
+                width={modalWidth}
+            >
+                <div className="rounded-md h-[45vh] mt-[10%] lg:h-[65vh] md:h-[60vh]">
+                    <img
+                        src={imageUrl2}
+                        alt="aperçu"
+                        className="bg-[#fafafa] w-[70vh] h-[40vh] px-[5%] py-[5%] rounded-md object-contain lg:h-[60vh] md:h-[55vh]"
+                    />
+                    <BouttonTelechargement save={save} />
+                </div>
+            </Modal>
+        </div>
+    )
+}

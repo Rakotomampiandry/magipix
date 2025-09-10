@@ -19,13 +19,13 @@ export default function Boutton({action, ondelete, compare}) {
     )
 }
 
-export function BouttonTelechargement({save}) {
+export function BouttonTelechargement({save, compare2}) {
     return (
         <div className="flex space-x-1 opacity-75 float-right">
             <Button onClick={save}  className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[100%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                 <HiDownload className="" /> Télécharger
             </Button>
-            <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
+            <Button onClick={compare2} className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">
                 <MdCompare />
             </Button>
             <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 mr-2 dark:border-none">

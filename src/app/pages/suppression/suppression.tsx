@@ -183,14 +183,17 @@ export default function Supression() {
                         <div className="w-full">
                             <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
                                 {result ? (
-                                    <img
-                                        src={result}
-                                        alt="Résultat" className="object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer"
-                                        onClick={() => {
-                                            setSelectedImage2(result);
-                                            setOuvert(true)
-                                        }}
-                                    />
+                                    <div className="bg-[url('../images/autre/fonde.png')] bg-cover bg-center">
+                                        <img
+                                            src={result}
+                                            alt="Résultat" className="object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer"
+                                            onClick={() => {
+                                                setSelectedImage2(result);
+                                                setOuvert(true)
+                                            }}
+                                        />
+                                    </div>
+
                                 ) : (
                                     <HiOutlinePhotograph className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
                                 )}
@@ -208,6 +211,7 @@ export default function Supression() {
                             <Detail2
                                 imageUrl2={selectedImage2}
                                 ouvert={ouvert}
+                                onPreview2={preview ?? selectedImage2}
                                 ferme={() => setOuvert(false)}
                                 save={handleDownload}
                             />

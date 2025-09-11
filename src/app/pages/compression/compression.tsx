@@ -11,7 +11,7 @@ import Employe from "../../component/employe/employe";
 import Footer from "../../component/footer/footer";
 import Resultat from "../../component/resultat/resultat";
 import { CgOptions, CgTime } from "react-icons/cg";
-import { backendCompress, inpute } from "../../logique/compression/logiqueCompres";
+import { backendCompress, inpute, telechargement } from "../../logique/compression/logiqueCompres";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 export default function Compression() {
@@ -70,6 +70,11 @@ export default function Compression() {
     const { handleCompress } = backendCompress({
         files,
         setResults
+    })
+
+    // telechagemnet 
+    const { handleDownload } = telechargement({
+        results
     })
 
     return (
@@ -218,7 +223,7 @@ export default function Compression() {
                                         <>
                                             {/* Image courante */}
                                             <img
-                                                src={results[currentIndexR] ?? undefined}
+                                                src={results[0] ?? undefined}
                                                 alt={`Aperçu ${currentIndexR + 1}`}
                                                 className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500"
                                             />
@@ -249,7 +254,7 @@ export default function Compression() {
                                 </div>
 
                                 <div className="flex space-x-2 lg:ml-[2%]">
-                                    <Button className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                    <Button onClick={handleDownload}  className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                         <HiDownload className="hidden lg:block" />
                                         {t("suppression.download")}
                                     </Button>

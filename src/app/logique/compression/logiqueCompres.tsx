@@ -41,19 +41,53 @@ export function inpute({ setFiles, setResults, setPreviews }: detailInput) {
 // Traitement Backend 
 interface DetailBackend {
   files: File[] | null;
-  setResults: (values: (string | null)[]) => void;
+  setResults: (values: string[]) => void;
 }
 
 export function backendCompress({ files, setResults }: DetailBackend) {
   const handleCompress = async () => {
     if (!files) return;
     try {
-      const filePaths = await compressionImages(files); 
-      setResults(filePaths.map(path => `${BASE_URL}${path}`)); // tableau de résultats
+      const filePaths = await compressionImages(files);
+      setResults(filePaths.map(path => `${BASE_URL}${path}`));
       console.log("file_paths:", filePaths);
     } catch (err) {
       console.error("Erreur compression:", err);
     }
   };
   return { handleCompress };
+}
+
+//telechargement du resultat
+interface DetailTelechargement{
+    results: (string | null)[]
+}
+
+export function telechargement({ results }: DetailTelechargement) {
+  const handleDownload = () => {
+    if (!results || results.length === 0) return;
+
+    results.forEach((result, idx) => {
+      if (!result) return;
+
+      const fileName = result.split("/").pop() || `file_${idx + 1}`;
+
+      fetch(result)
+        .then(res => res.blob())
+        .then(blob => {
+          const link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob);
+
+          // Télécharger avec le nom du fichier d’origine
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          window.URL.revokeObjectURL(link.href);
+        })
+        .catch(err => console.error("Erreur téléchargement:", err));
+    });
+  };
+
+  return { handleDownload };
 }

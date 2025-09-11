@@ -3,7 +3,7 @@ import { BsArrowLeftRight, BsLightbulb } from "react-icons/bs";
 import { AiFillCheckCircle } from "react-icons/ai";
 import Navbar from "../../component/navbar/navbar";
 import { useTranslation } from "react-i18next";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HiDownload, HiOutlinePhotograph, HiOutlineShare } from "react-icons/hi";
 import { Button } from "antd";
 import { MdOutlineDeleteOutline, MdOutlineDesignServices, MdOutlineSlowMotionVideo } from "react-icons/md";
@@ -11,13 +11,48 @@ import Employe from "../../component/employe/employe";
 import Footer from "../../component/footer/footer";
 import Resultat from "../../component/resultat/resultat";
 import { CgOptions, CgTime } from "react-icons/cg";
+import { backendCompress, inpute } from "../../logique/compression/logiqueCompres";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 export default function Compression() {
     /* état de l’onglet actif : "single" ou "multiple"*/
     const [activeTab, setActiveTab] = useState<"single" | "multiple">("single");
 
-    const [preview, setPreview] = useState<string | null>(null);
+    const [files, setFiles] = useState<File[] | null>(null);
+      useEffect(() => {
+            if (files) handleCompress();
+        }, [files]);
+
+    const [previews, setPreviews] = useState<string[] | null>(null);
+    const [results, setResults] = useState<(string | null)[]>([]);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+     //Transaction
+    const { t } = useTranslation();
+
+    // next et preuve
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [currentIndexR, setCurrentIndexR]= useState(0);
+
+    const handlePrev = () => {
+        if (!previews) return;
+        setCurrentIndex((prev) => (prev === 0 ? previews.length - 1 : prev - 1));
+    };
+
+    const handleNext = () => {
+        if (!previews) return;
+        setCurrentIndex((prev) => (prev === previews.length - 1 ? 0 : prev + 1));
+    };
+
+    const handlePrevR = () => {
+        if(!results) return;
+        setCurrentIndexR((prev) => (prev === 0 ? results.length - 1 : prev - 1))
+    }
+
+    const handleNextR = () => {
+        if (!results) return;
+        setCurrentIndex((prev) => (prev === results.length - 1 ? 0 : prev + 1));
+    };
 
     // Ouvrir le sélecteur de fichiers quand on clique sur le bouton
     const handleButtonClick = () => {
@@ -25,20 +60,17 @@ export default function Compression() {
     };
 
     // Gérer le choix du fichier et générer l’aperçu (image)
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                setPreview(reader.result as string);
-            };
-            reader.readAsDataURL(file); // conversion image → base64
-        }
-    };
+    const { handleFileChange } = inpute({
+        setFiles,
+        setResults,
+        setPreviews,
+    });
 
-
-    //Transaction
-    const { t } = useTranslation();
+    //traitement backend
+    const { handleCompress } = backendCompress({
+        files,
+        setResults
+    })
 
     return (
         <div className="dark:bg-maintyfond transition duration-500">
@@ -92,9 +124,9 @@ export default function Compression() {
                 <h2 className="text-[11px] text-center px-[5%] mt-[1%] opacity-70 lg:text-[12px] lg:mt-0 lg:px-[35%] md:mt-0 md:px-[25%] dark:text-[#fafafa] transition duration-500">{t("suppression.sous_titre")}</h2>
             </section>
 
-            <section id="corps" className="mt-[5%] px-[5%] opacity-70 lg:mt-[2%] md:mt-[-2%]">
+            <section id="corps" className="mt-[5%] px-[5%] lg:mt-[2%] md:mt-[-2%]">
                 {/* Onglets */}
-                <div className="flex justify-center space-x-[2%] mb-6 transition duration-300 mt-[4vh]">
+                <div className="flex justify-center space-x-[2%] mb-6 transition duration-300 mt-[4vh] opacity-70">
                     <button
                         className={`pb-2 ${activeTab === "single"
                             ? "text-mena border-b-2 border-mena font-bold transition duration-300 text-[12px] lg:text-[15px]"
@@ -124,8 +156,35 @@ export default function Compression() {
                         <div className="flex space-x-1 md:space-x-3">
                             <div className="w-full h-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
-                                    {preview ? (
-                                        <img src={preview} alt="Aperçu" className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    {previews && previews.length > 0 ? (
+                                        <>
+                                            {/* Image courante */}
+                                            <img
+                                                src={previews[currentIndex]}
+                                                alt={`Aperçu ${currentIndex + 1}`}
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500"
+                                            />
+
+                                            {/* Flèche gauche */}
+                                            {previews.length > 1 && (
+                                                <button
+                                                    onClick={handlePrev}
+                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
+                                                >
+                                                    <FaChevronLeft className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+
+                                            {/* Flèche droite */}
+                                            {previews.length > 1 && (
+                                                <button
+                                                    onClick={handleNext}
+                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
+                                                >
+                                                    <FaChevronRight className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+                                        </>
                                     ) : (
                                         <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
@@ -134,12 +193,13 @@ export default function Compression() {
                                 <input
                                     type="file"
                                     accept="image/*"
+                                    multiple
                                     ref={fileInputRef}
                                     style={{ display: "none" }}
                                     onChange={handleFileChange}
                                 />
 
-                                <div className="flex space-x-1">
+                                <div className="flex space-x-1 opacity-70">
                                     <Button
                                         className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
                                         onClick={handleButtonClick}
@@ -154,7 +214,38 @@ export default function Compression() {
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                    <HiOutlinePhotograph className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
+                                    {results && results.length > 0 ? (
+                                        <>
+                                            {/* Image courante */}
+                                            <img
+                                                src={results[currentIndexR] ?? undefined}
+                                                alt={`Aperçu ${currentIndexR + 1}`}
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500"
+                                            />
+
+                                            {/* Flèche gauche */}
+                                            {results.length > 1 && (
+                                                <button
+                                                    onClick={handlePrevR}
+                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
+                                                >
+                                                    <FaChevronLeft className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+
+                                            {/* Flèche droite */}
+                                            {results.length > 1 && (
+                                                <button
+                                                    onClick={handleNextR}
+                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
+                                                >
+                                                    <FaChevronRight className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+                                        </>
+                                    ) : (
+                                        <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
+                                    )}
                                 </div>
 
                                 <div className="flex space-x-2 lg:ml-[2%]">
@@ -177,10 +268,19 @@ export default function Compression() {
                         <div className="flex space-x-1 md:space-x-3">
                             <div className="w-full h-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
-                                    {preview ? (
-                                        <video src={preview} className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    {previews && previews.length > 0 ? (
+                                        <div className="flex flex-wrap gap-2 justify-center items-center">
+                                            {previews.map((preview, index) => (
+                                                <img
+                                                    key={index}
+                                                    src={preview}
+                                                    alt={`Aperçu ${index + 1}`}
+                                                    className="object-contain max-h-[20vh] lg:max-h-[32vh] rounded-md shadow"
+                                                />
+                                            ))}
+                                        </div>
                                     ) : (
-                                        <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
+                                        <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
                                 </div>
 
@@ -209,7 +309,38 @@ export default function Compression() {
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                    <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
+                                    {previews && previews.length > 0 ? (
+                                        <>
+                                            {/* Image courante */}
+                                            <img
+                                                src={previews[currentIndex]}
+                                                alt={`Aperçu ${currentIndex + 1}`}
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500"
+                                            />
+
+                                            {/* Flèche gauche */}
+                                            {previews.length > 1 && (
+                                                <button
+                                                    onClick={handlePrev}
+                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
+                                                >
+                                                    <FaChevronLeft className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+
+                                            {/* Flèche droite */}
+                                            {previews.length > 1 && (
+                                                <button
+                                                    onClick={handleNext}
+                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
+                                                >
+                                                    <FaChevronRight className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+                                        </>
+                                    ) : (
+                                        <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
+                                    )}
                                 </div>
 
                                 <div className="flex space-x-2 lg:ml-[2%]">

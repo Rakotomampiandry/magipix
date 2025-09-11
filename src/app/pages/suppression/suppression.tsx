@@ -14,11 +14,10 @@ import Resultat from "../../component/resultat/resultat";
 import Employe from "../../component/employe/employe";
 import Footer from "../../component/footer/footer";
 import { useTranslation } from "react-i18next";
-import { removeBg } from "../../api/image/suppression/apiImageSuppression";
 import Detail, { Detail2 } from "../../component/modal/detail";
+import { backned, input, telechargement } from "../../logique/suppression/suppressionImage";
 
 export default function Supression() {
-
     const [file, setFile] = useState<File | null>(null);
     useEffect(() => {
         if (file) handleRemoveBg();
@@ -39,52 +38,25 @@ export default function Supression() {
     //Transaction
     const { t } = useTranslation();
 
-    //IMAGES
+    // TRAITEMENT D'IMAGE REMOVE BG
+    //input
     const handleButtonClick = () => fileInputRef.current?.click();
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const selectedFile = event.target.files?.[0];
-        if (selectedFile) {
-            setFile(selectedFile);
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                setPreview(reader.result as string);
-                setResult(null); // réinitialiser l'image traitée
-            };
-            reader.readAsDataURL(selectedFile);
-        }
-    };
+    const { handleFileChange } = input({
+        setFile,
+        setResult,
+        setPreview,
+    });
 
-    // Envoi au backend pour supprimer le fond
-    const handleRemoveBg = async () => {
-        if (!file) return;
-        try {
-            const response = await removeBg(file);
-            setResult(`http://127.0.0.1:8000${response.file_path}`);
-            console.log("file_path:", response.file_path);
-        } catch (err) {
-            console.error("Erreur suppression fond:", err);
-        }
-    };
+    // Traitement backend pour suppression du fond
+    const {handleRemoveBg} = backned({
+        file,
+        setResult
+    })
 
-    // telecharge image apres action de suppression bg
-    const handleDownload = () => {
-        if (!result) return;
-
-        fetch(result)
-            .then(res => res.blob())
-            .then(blob => {
-                const link = document.createElement("a");
-                link.href = window.URL.createObjectURL(blob);
-                link.download = "image_sans_fond.png";
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                window.URL.revokeObjectURL(link.href);
-            })
-            .catch(err => console.error("Erreur téléchargement:", err));
-    };
-
-    //VIDEO
+    // telechargement d'image apres suppression du fond
+    const { handleDownload } = telechargement({
+        result
+    })
 
     return (
         <div className=" dark:bg-maintyfond transition duration-500">
@@ -183,7 +155,7 @@ export default function Supression() {
                         <div className="w-full">
                             <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
                                 {result ? (
-                                    <div className="bg-[url('../images/autre/fonde.png')] bg-cover bg-center">
+                                    <div className="bg-[url('../images/autre/fonde.png')] bg-cover bg-center dark:bg-[url('../images/autre/fondark.jpg')]">
                                         <img
                                             src={result}
                                             alt="Résultat" className="object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer"

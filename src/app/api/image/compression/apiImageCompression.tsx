@@ -1,14 +1,23 @@
 import localhost from "../../../localhost/localhost";
 
-
-//Recuperer le Max cli
-export const getMaxCli = async ()=>{
-    const response = await localhost.get('/clients/Max_cli');
-    return response.data;
+// Backend peut renvoyer un seul fichier (image) OU un zip
+interface CompressionResponse {
+  file_paths: string[];
 }
 
-//ajout client
-export const postClient = async (data: {nom_cli: string})=>{
-    const response = await localhost.post('/clients', data);
-    return response.data;
-}
+export const compressionImages = async (
+  files: File[],
+  quality = 85
+): Promise<string[]> => {
+  const formData = new FormData();
+  files.forEach(file => formData.append("files", file));
+  formData.append("quality", quality.toString());
+
+  const response = await localhost.post<CompressionResponse>(
+    "/images/compress",
+    formData,
+    { headers: { "Content-Type": "multipart/form-data" } }
+  );
+
+  return response.data.file_paths; // toujours un tableau
+};

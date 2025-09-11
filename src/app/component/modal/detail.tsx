@@ -60,7 +60,7 @@ export default function Detail({ imageUrl, open, onClose, action, ondelete, onPr
                 <div className="h-[45vh] mt-[10%] lg:h-[65vh] md:h-[60vh]">
                     <div className="">
                         <div
-                            className={`transition-all duration-700 ease-in-out rounded-xl ${showPreview ? "bg-[url('../images/autre/fonde.png')] bg-cover bg-center scale-95" : "bg-[#fafafa] scale-90"
+                            className={`transition-all duration-700 ease-in-out rounded-xl ${showPreview ? "bg-[url('../images/autre/fonde.png')] bg-cover bg-center scale-95 dark:bg-[url('../images/autre/fondark.jpg')] transition duration-500" : "bg-[#fafafa] scale-90 dark:bg-mainty"
                                 } h-[37vh] lg:h-[58vh] md:h-[55vh]`}
                         >
                             <img
@@ -117,7 +117,7 @@ export function Detail2({ imageUrl2, ouvert, ferme, save, onPreview2 }: DetailMo
                 <div className="rounded-md h-[45vh] mt-[10%] lg:h-[65vh] md:h-[57vh]">
                     <div className="">
                         <div
-                            className={`transition-all duration-700 ease-in-out rounded-xl ${showPreview2 ? "bg-[#fafafa] scale-95 dark:bg-mainty" : "bg-[url('../images/autre/fonde.png')] bg-cover bg-center scale-90"
+                            className={`transition-all duration-700 ease-in-out rounded-xl ${showPreview2 ? "bg-[#fafafa] scale-95 dark:bg-mainty" : "bg-[url('../images/autre/fonde.png')] bg-cover bg-center scale-90 dark:bg-[url('../images/autre/fondark.jpg')] transition duration-500"
                                 } h-[37vh] lg:h-[60vh] md:h-[53vh]`}
                         >
                             <img

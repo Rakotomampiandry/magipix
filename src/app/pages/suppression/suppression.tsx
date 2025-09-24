@@ -248,7 +248,7 @@ export default function Supression() {
                 {/* Extrait d'image ou video selon l'onglet */}
                 {activeTab === "single" && (
                     <div className="mt-3 lg:mt-[2%] md:mt-[5%]">
-                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500"> {t("suppression.tryPhotos")}</p>
+                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500 opacity-70"> {t("suppression.tryPhotos")}</p>
                         <div className="w-full justify-center  mt-2 flex space-x-1 py-1 px-1">
                             <img src="../images/compression/comp2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 1" />
                             <img src="../images/compression/comp3.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 2" />
@@ -259,7 +259,7 @@ export default function Supression() {
 
                 {activeTab === "multiple" && (
                     <div className="mt-3 lg:mt-[2%] md:mt-[5%]">
-                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500"> {t("suppression.tryVideos")}</p>
+                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500 opacity-70"> {t("suppression.tryVideos")}</p>
                         <div className="w-full justify-center  mt-2 flex space-x-1 py-1 px-1">
                             <img src="../images/compression/comp2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'video, video 1" />
                             <img src="../images/compression/comp3.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'video, video 2" />

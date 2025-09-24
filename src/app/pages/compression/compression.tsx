@@ -13,26 +13,40 @@ import Resultat from "../../component/resultat/resultat";
 import { CgOptions, CgTime } from "react-icons/cg";
 import { backendCompress, inpute, telechargement } from "../../logique/compression/logiqueCompres";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import ModalCompression, { ModalCompression2 } from "../../component/modal/modalCompression";
 
 export default function Compression() {
     /* état de l’onglet actif : "single" ou "multiple"*/
     const [activeTab, setActiveTab] = useState<"single" | "multiple">("single");
 
     const [files, setFiles] = useState<File[] | null>(null);
-      useEffect(() => {
-            if (files) handleCompress();
-        }, [files]);
+    useEffect(() => {
+        if (files) handleCompress();
+    }, [files]);
 
     const [previews, setPreviews] = useState<string[] | null>(null);
     const [results, setResults] = useState<(string | null)[]>([]);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const [infos, setInfos] = useState<{ type: string; taille: string }[]>([]);
+    const [infosResults, setInfosResults] = useState<{ type: string; taille: string }[]>([]);
 
-     //Transaction
+    // Modal
+    const [ouvert, setOuvert] = useState(false)
+    const ferme = () => { setOuvert(false) }
+    const [ouvert2, setOuvert2] = useState(false)
+    const ferme2 = () => { setOuvert2(false) }
+    const [selectedImage, setSelectedImage] = useState<{
+        url: string;
+        type: string;
+        taille: string;
+    } | null>(null);
+
+    //Transaction
     const { t } = useTranslation();
 
     // next et preuve
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [currentIndexR, setCurrentIndexR]= useState(0);
+    const [currentIndexR, setCurrentIndexR] = useState(0);
 
     const handlePrev = () => {
         if (!previews) return;
@@ -45,13 +59,13 @@ export default function Compression() {
     };
 
     const handlePrevR = () => {
-        if(!results) return;
+        if (!results) return;
         setCurrentIndexR((prev) => (prev === 0 ? results.length - 1 : prev - 1))
     }
 
     const handleNextR = () => {
         if (!results) return;
-        setCurrentIndex((prev) => (prev === results.length - 1 ? 0 : prev + 1));
+        setCurrentIndexR((prev) => (prev === results.length - 1 ? 0 : prev + 1));
     };
 
     // Ouvrir le sélecteur de fichiers quand on clique sur le bouton
@@ -64,6 +78,13 @@ export default function Compression() {
         setFiles,
         setResults,
         setPreviews,
+        setInfos: (infosArray) => {
+            const infosAvecTypeCourt = infosArray.map(info => ({
+                type: info.type.split("/")[1] || "",
+                taille: info.taille,
+            }));
+            setInfos(infosAvecTypeCourt);
+        }
     });
 
     //traitement backend
@@ -167,7 +188,18 @@ export default function Compression() {
                                             <img
                                                 src={previews[currentIndex]}
                                                 alt={`Aperçu ${currentIndex + 1}`}
-                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500"
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
+                                                onClick={() => {
+                                                    {
+                                                        setOuvert(true)
+                                                    };
+                                                    setSelectedImage({
+                                                        url: previews[currentIndex],
+                                                        type: infos[currentIndex]?.type || "",
+                                                        taille: infos[currentIndex]?.taille || "",
+                                                    });
+                                                }
+                                                }
                                             />
 
                                             {/* Flèche gauche */}
@@ -204,6 +236,14 @@ export default function Compression() {
                                     onChange={handleFileChange}
                                 />
 
+                                <ModalCompression
+                                    imgUrl={selectedImage?.url || ""}
+                                    ouvert={ouvert}
+                                    ferme={ferme}
+                                    type={selectedImage?.type || ""}
+                                    taille={selectedImage?.taille || ""}
+                                />
+
                                 <div className="flex space-x-1 opacity-70">
                                     <Button
                                         className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
@@ -223,16 +263,26 @@ export default function Compression() {
                                         <>
                                             {/* Image courante */}
                                             <img
-                                                src={results[0] ?? undefined}
+                                                src={results[currentIndexR] ?? undefined}
                                                 alt={`Aperçu ${currentIndexR + 1}`}
-                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500"
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
+                                                 onClick={() => {
+                                                    {
+                                                        setOuvert2(true)
+                                                    };
+                                                    setSelectedImage({
+                                                        url: results[currentIndexR] || "",
+                                                        type: infosResults[currentIndexR]?.type || "",
+                                                        taille: infosResults[currentIndexR]?.taille || "",
+                                                    });
+                                                }}
                                             />
 
                                             {/* Flèche gauche */}
                                             {results.length > 1 && (
                                                 <button
                                                     onClick={handlePrevR}
-                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
+                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[52%] transition duration-150"
                                                 >
                                                     <FaChevronLeft className="text-[8px] md:text-[10px]" />
                                                 </button>
@@ -242,7 +292,7 @@ export default function Compression() {
                                             {results.length > 1 && (
                                                 <button
                                                     onClick={handleNextR}
-                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
+                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[27%] md:p-2 transition duration-150"
                                                 >
                                                     <FaChevronRight className="text-[8px] md:text-[10px]" />
                                                 </button>
@@ -252,9 +302,17 @@ export default function Compression() {
                                         <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
                                 </div>
+                                
+                                <ModalCompression2
+                                    imgUrl2={selectedImage?.url || ""}
+                                    ouvert2= {ouvert2}
+                                    ferme2= {()=>setOuvert2(false)}
+                                    type2={selectedImage?.type || ""}
+                                    taille2={selectedImage?.taille || ""}
+                                />
 
                                 <div className="flex space-x-2 lg:ml-[2%]">
-                                    <Button onClick={handleDownload}  className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                    <Button onClick={handleDownload} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                         <HiDownload className="hidden lg:block" />
                                         {t("suppression.download")}
                                     </Button>
@@ -365,7 +423,7 @@ export default function Compression() {
                 {/* Extrait d'image ou video selon l'onglet */}
                 {activeTab === "single" && (
                     <div className="mt-3 lg:mt-[2%] md:mt-[5%]">
-                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500"> {t("suppression.tryPhotos")}</p>
+                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500 opacity-70"> {t("suppression.tryPhotos")}</p>
                         <div className="w-full justify-center  mt-2 flex space-x-1 py-1 px-1">
                             <img src="../images/compression/comp2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 1" />
                             <img src="../images/compression/comp3.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 2" />

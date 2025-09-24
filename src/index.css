@@ -35,3 +35,9 @@ main{
   background-color: theme('colors.maintyfond') !important; /* bg-gray-900 */
   color: white !important;
 }
+
+/* flouter le fond derrière le modal */
+.ant-modal-mask {
+  backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.3); /* pour garder un effet sombre léger */
+}

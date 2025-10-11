@@ -215,7 +215,7 @@ export default function Supression() {
 
                                 <div className="flex space-x-1">
                                     <Button
-                                        className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
+                                        className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500 opacity-70"
                                     // onClick={handleButtonClick}
                                     >
                                         + {t("suppression.addVideo")}

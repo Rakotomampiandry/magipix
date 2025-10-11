@@ -4,60 +4,69 @@ import JSZip from "jszip";
 
 // recuperation du photo depuis input multiple
 interface detailInput {
-    setFiles: (files: File[]) => void;
-    setResults: (values: (string | null)[]) => void;
-    setPreviews: (values: string[]) => void;
-    setInfos: (infos: {type: string; taille: string}[]) => void;
+  setFiles: (files: File[]) => void;
+  setResults: (values: (string | null)[]) => void;
+  setPreviews: (values: string[]) => void;
+  setInfos: (infos: { type: string; taille: string }[]) => void;
 }
 
 export function inpute({ setFiles, setResults, setPreviews, setInfos }: detailInput) {
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const selectedFiles = event.target.files ? Array.from(event.target.files) : [];
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = event.target.files ? Array.from(event.target.files) : [];
 
-        if (selectedFiles.length > 0) {
-            setFiles(selectedFiles);
+    if (selectedFiles.length > 0) {
+      setFiles(selectedFiles);
 
-            const previews: string[] = [];
-            const results: (string | null)[] = [];
-            const infos: {type: string; taille: string}[] = [];
+      const previews: string[] = [];
+      const results: (string | null)[] = [];
+      const infos: { type: string; taille: string }[] = [];
 
-            selectedFiles.forEach((file) => {
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                    previews.push(reader.result as string);
-                    results.push(null);
+      selectedFiles.forEach((file) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          previews.push(reader.result as string);
+          results.push(null);
 
-                    //recuperattion du type et taille d'image
-                    const tailleko = (file.size/1024/1024).toFixed(2) + " Mo"
-                    infos.push({type: file.type, taille: tailleko})
+          //recuperattion du type et taille d'image
+          const tailleko = (file.size / 1024 / 1024).toFixed(2) + " Mo"
+          infos.push({ type: file.type, taille: tailleko })
 
-                    // quand toutes les lectures sont finies, on met à jour le state
-                    if (previews.length === selectedFiles.length) {
-                        setPreviews(previews);
-                        setResults(results);
-                        setInfos(infos)
-                    }
-                    
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-    };
+          // quand toutes les lectures sont finies, on met à jour le state
+          if (previews.length === selectedFiles.length) {
+            setPreviews(previews);
+            setResults(results);
+            setInfos(infos)
+          }
 
-    return { handleFileChange };
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  };
+
+  return { handleFileChange };
 }
+
 
 // Traitement Backend et affichage du resiultat 
-interface DetailBackend {
-  files: File[] | null;
-  setResults: (values: string[]) => void;
+interface ImageInfo {
+  url: string;
+  type: string;
+  taille: string;
 }
 
-export function backendCompress({ files, setResults }: DetailBackend) {
+interface DetailBackend {
+  files: File[] | null;
+  setResultas: (values: ImageInfo[]) => void; // tableau d'infos complètes
+}
+
+export function backendCompress({ files, setResultas }: DetailBackend) {
   const handleCompress = async () => {
     if (!files) return;
     try {
       const filePaths = await compressionImages(files);
+
+      const imageInfos: ImageInfo[] = [];
 
       // Si le backend renvoie un ZIP
       if (filePaths.length === 1 && filePaths[0].endsWith(".zip")) {
@@ -67,23 +76,41 @@ export function backendCompress({ files, setResults }: DetailBackend) {
 
         const zip = await JSZip.loadAsync(blob);
 
-        const imageUrls: string[] = [];
         for (const filename of Object.keys(zip.files)) {
           const file = zip.files[filename];
           if (!file) continue;
 
-          // Extraire chaque fichier image
+          // Extraire chaque fichier image en blob
           const content = await file.async("blob");
           const url = URL.createObjectURL(content);
-          imageUrls.push(url);
-        }
 
-        setResults(imageUrls);
+          const taille = (content.size / 1024 / 1024).toFixed(2) + " Mo";
+
+          imageInfos.push({
+            url,
+            type: content.type.split("/")[1] || content.type,
+            taille,
+          });
+        }
       } else {
-        // Sinon ce sont juste des images
-        setResults(filePaths.map(path => `${BASE_URL}${path}`));
+        // Sinon ce sont juste des images directes
+        for (const path of filePaths) {
+          const fullUrl = `${BASE_URL}${path}`;
+
+          const response = await fetch(fullUrl);
+          const blob = await response.blob();
+
+          const taille = (blob.size / 1024/1024).toFixed(2) + " Mo";
+
+          imageInfos.push({
+            url: fullUrl,
+            type: blob.type.split("/")[1] || blob.type,
+            taille,
+          });
+        }
       }
 
+      setResultas(imageInfos);
     } catch (err) {
       console.error("Erreur compression:", err);
     }
@@ -93,19 +120,27 @@ export function backendCompress({ files, setResults }: DetailBackend) {
 
 
 //telechargement du resultat
-interface DetailTelechargement{
-    results: (string | null)[]
+interface TelechargeImageInfo {
+  url: string | null;
+  type: string;
+  taille: string;
 }
 
-export function telechargement({ results }: DetailTelechargement) {
+interface DetailTelechargement {
+  resultas: TelechargeImageInfo[];
+}
+
+export function telechargement({ resultas }: DetailTelechargement) {
   const handleDownload = async () => {
-    if (!results || results.length === 0) return;
+    if (!resultas || resultas.length === 0) return;
 
     // Cas 1 : un seul fichier → téléchargement direct
-    if (results.length === 1 && results[0]) {
-      const fileName = results[0].split("/").pop() || "image.png";
+    if (resultas.length === 1 && resultas[0].url) {
+      const fileUrl = resultas[0].url;
+      const fileName = fileUrl.split("/").pop() || "image.png";
+
       try {
-        const res = await fetch(results[0]);
+        const res = await fetch(fileUrl);
         const blob = await res.blob();
 
         const link = document.createElement("a");
@@ -125,8 +160,8 @@ export function telechargement({ results }: DetailTelechargement) {
     const zip = new JSZip();
 
     try {
-      for (let i = 0; i < results.length; i++) {
-        const fileUrl = results[i];
+      for (let i = 0; i < resultas.length; i++) {
+        const fileUrl = resultas[i].url;
         if (!fileUrl) continue;
 
         const res = await fetch(fileUrl);

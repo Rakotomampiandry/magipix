@@ -14,6 +14,21 @@ import { CgOptions, CgTime } from "react-icons/cg";
 import { backendCompress, inpute, telechargement } from "../../logique/compression/logiqueCompres";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import ModalCompression, { ModalCompression2 } from "../../component/modal/modalCompression";
+import { backendCompressVideo, downloadSingleVideo, inputVideo } from "../../logique/compression/logiqueCompressionVIdeo";
+import ModalCompressionV, { ModalCompressionV2 } from "../../component/modal/modalCompressionVideo";
+
+interface ImageInfo {
+    url: string | null;
+    type: string;
+    taille: string;
+}
+
+interface VideoInfo {
+    url: string;
+    type: string;
+    taille: string;
+    duree?: string; // durée formatée (ex: "1min 23s")
+}
 
 export default function Compression() {
     /* état de l’onglet actif : "single" ou "multiple"*/
@@ -28,7 +43,7 @@ export default function Compression() {
     const [results, setResults] = useState<(string | null)[]>([]);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [infos, setInfos] = useState<{ type: string; taille: string }[]>([]);
-    const [infosResults, setInfosResults] = useState<{ type: string; taille: string }[]>([]);
+    const [resultas, setResultas] = useState<ImageInfo[]>([]);
 
     // Modal
     const [ouvert, setOuvert] = useState(false)
@@ -90,13 +105,96 @@ export default function Compression() {
     //traitement backend
     const { handleCompress } = backendCompress({
         files,
-        setResults
+        setResultas
     })
 
     // telechagemnet 
     const { handleDownload } = telechargement({
-        results
+        resultas
     })
+
+
+    // Videos
+    const [filesV, setFilesV] = useState<File[] | null>(null);
+    const [resultsV, setResultsV] = useState<(string | null)[]>([]);
+    const [previewsV, setPreviewsV] = useState<string[] | null>(null);
+    const [infosV, setInfosV] = useState<{ type: string; taille: string; duree }[]>([]);
+    const [resultaV, setResultaV] = useState<VideoInfo[]>([]);
+
+    useEffect(() => {
+        if (filesV) handleCompressV();
+    }, [filesV]);
+
+    // next et preuve
+    const [currentIndexV, setCurrentIndexV] = useState(0);
+    const [currentIndexVR, setCurrentIndexVR] = useState(0);
+
+    const handlePrevV = () => {
+        if (!previewsV) return;
+        setCurrentIndexV((prev) => (prev === 0 ? previewsV.length - 1 : prev - 1));
+    };
+
+    const handleNextV = () => {
+        if (!previewsV) return;
+        setCurrentIndex((prev) => (prev === previewsV.length - 1 ? 0 : prev + 1));
+    };
+
+    const handlePrevVR = () => {
+        if (!resultaV) return;
+        setCurrentIndexVR((prev) => (prev === 0 ? resultaV.length - 1 : prev - 1))
+    }
+
+    const handleNextVR = () => {
+        if (!resultaV) return;
+        setCurrentIndexR((prev) => (prev === resultaV.length - 1 ? 0 : prev + 1));
+    };
+
+    // Modal
+    const [ouvertV, setOuvertV] = useState(false)
+    const fermeV = () => { setOuvertV(false) }
+    const [ouvertV2, setOuvertV2] = useState(false)
+    const fermeV2 = () => { setOuvertV2(false) }
+    const [selectedVideo, setSelectedVideo] = useState<{
+        urlV: string;
+        typeV: string;
+        tailleV: string;
+        durreeV: string
+    } | null>(null);
+
+    const [selectedVideoV, setSelectedVideoV] = useState<{
+        urlV: string;
+        typeV: string;
+        tailleV: string;
+        durreeV: string
+    } | null>(null);
+
+
+    // Ouvrir le selecteur quand clique sur un boutton
+    const { handleFileChangeVideos } = inputVideo({
+        setFilesV,
+        setResultsV,
+        setPreviewsV,
+        setInfosV: (infosArray) => {
+            const infosAvecTypeCourt = infosArray.map(info => ({
+                type: info.type.split("/")[1] || "",
+                taille: info.taille,
+                duree: info.duree
+            }));
+            setInfosV(infosAvecTypeCourt);
+        }
+    })
+
+    const [resultVideos, setResultVideos] = useState<
+        { url: string; type: string; taille: string; duree?: string }[]
+    >([]);
+
+// Traitement backend
+  const { handleCompressV } = backendCompressVideo({
+    filesV,
+    setResultaV: setResultVideos,
+  });
+
+
 
     return (
         <div className="dark:bg-maintyfond transition duration-500">
@@ -259,21 +357,19 @@ export default function Compression() {
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                    {results && results.length > 0 ? (
+                                    {resultas && resultas.length > 0 ? (
                                         <>
                                             {/* Image courante */}
                                             <img
-                                                src={results[currentIndexR] ?? undefined}
+                                                src={resultas[currentIndexR]?.url || ""}
                                                 alt={`Aperçu ${currentIndexR + 1}`}
                                                 className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
-                                                 onClick={() => {
-                                                    {
-                                                        setOuvert2(true)
-                                                    };
+                                                onClick={() => {
+                                                    setOuvert2(true);
                                                     setSelectedImage({
-                                                        url: results[currentIndexR] || "",
-                                                        type: infosResults[currentIndexR]?.type || "",
-                                                        taille: infosResults[currentIndexR]?.taille || "",
+                                                        url: resultas[currentIndexR]?.url || "",
+                                                        type: resultas[currentIndexR]?.type || "",
+                                                        taille: resultas[currentIndexR]?.taille || "",
                                                     });
                                                 }}
                                             />
@@ -302,11 +398,11 @@ export default function Compression() {
                                         <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
                                 </div>
-                                
+
                                 <ModalCompression2
                                     imgUrl2={selectedImage?.url || ""}
-                                    ouvert2= {ouvert2}
-                                    ferme2= {()=>setOuvert2(false)}
+                                    ouvert2={ouvert2}
+                                    ferme2={() => setOuvert2(false)}
                                     type2={selectedImage?.type || ""}
                                     taille2={selectedImage?.taille || ""}
                                 />
@@ -331,35 +427,63 @@ export default function Compression() {
                         <div className="flex space-x-1 md:space-x-3">
                             <div className="w-full h-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
-                                    {previews && previews.length > 0 ? (
-                                        <div className="flex flex-wrap gap-2 justify-center items-center">
-                                            {previews.map((preview, index) => (
-                                                <img
-                                                    key={index}
-                                                    src={preview}
-                                                    alt={`Aperçu ${index + 1}`}
-                                                    className="object-contain max-h-[20vh] lg:max-h-[32vh] rounded-md shadow"
-                                                />
-                                            ))}
-                                        </div>
+                                    {previewsV && previewsV.length > 0 ? (
+                                        <>
+                                            {/* Image courante */}
+                                            <video
+                                                src={previewsV[currentIndexV]}
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
+                                                controls
+                                                onClick={() => {
+                                                    {
+                                                        setOuvertV(true)
+                                                    };
+                                                    setSelectedVideo({
+                                                        urlV: previewsV[currentIndexV],
+                                                        typeV: infosV[currentIndexV]?.type || "",
+                                                        tailleV: infosV[currentIndexV]?.taille || "",
+                                                        durreeV: infosV[currentIndexV]?.duree || ""
+                                                    });
+                                                }
+                                                }
+                                            />
+
+                                            {/* Flèche gauche */}
+                                            {previewsV.length > 1 && (
+                                                <button
+                                                    onClick={handlePrevV}
+                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
+                                                >
+                                                    <FaChevronLeft className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+
+                                            {/* Flèche droite */}
+                                            {previewsV.length > 1 && (
+                                                <button
+                                                    onClick={handleNextV}
+                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
+                                                >
+                                                    <FaChevronRight className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+                                        </>
                                     ) : (
-                                        <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
+                                        <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
                                 </div>
-
 
                                 <input
                                     type="file"
                                     accept="video/*"
                                     ref={fileInputRef}
                                     style={{ display: "none" }}
-                                    onChange={handleFileChange}
+                                    onChange={handleFileChangeVideos}
                                 />
-
 
                                 <div className="flex space-x-1">
                                     <Button
-                                        className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
+                                        className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500 opacity-70"
                                         onClick={handleButtonClick}
                                     >
                                         + {t("suppression.addVideo")}
@@ -368,21 +492,41 @@ export default function Compression() {
                                         <MdOutlineDeleteOutline className="" />
                                     </Button>
                                 </div>
+
+                                <ModalCompressionV
+                                    imgUrlV={selectedVideo?.urlV || ""}
+                                    ouvertV={ouvertV}
+                                    fermeV={fermeV}
+                                    typeV={selectedVideo?.typeV || ""}
+                                    tailleV={selectedVideo?.tailleV || ""}
+                                    dureeV={selectedVideo?.durreeV || ""}
+                                />
                             </div>
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                    {previews && previews.length > 0 ? (
+                                    {resultVideos && resultVideos.length > 0 ? (
                                         <>
                                             {/* Image courante */}
-                                            <img
-                                                src={previews[currentIndex]}
-                                                alt={`Aperçu ${currentIndex + 1}`}
-                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500"
+                                            <video
+                                                src={resultVideos[currentIndexVR].url}
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
+                                                controls
+                                                onClick={() => {
+                                                    {
+                                                        setOuvertV2(true)
+                                                    };
+                                                    setSelectedVideoV({
+                                                        urlV: resultVideos[currentIndexVR].url,
+                                                        typeV: resultVideos[currentIndexVR]?.type || "",
+                                                        tailleV: resultVideos[currentIndexVR]?.taille || "",
+                                                        durreeV: resultVideos[currentIndexVR]?.duree || ""
+                                                    });
+                                                }}
                                             />
 
                                             {/* Flèche gauche */}
-                                            {previews.length > 1 && (
+                                            {resultaV.length > 1 && (
                                                 <button
                                                     onClick={handlePrev}
                                                     className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
@@ -392,7 +536,7 @@ export default function Compression() {
                                             )}
 
                                             {/* Flèche droite */}
-                                            {previews.length > 1 && (
+                                            {resultaV.length > 1 && (
                                                 <button
                                                     onClick={handleNext}
                                                     className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
@@ -402,12 +546,21 @@ export default function Compression() {
                                             )}
                                         </>
                                     ) : (
-                                        <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
+                                        <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
                                 </div>
 
+                                <ModalCompressionV2
+                                    imgUrlV2={selectedVideoV?.urlV || ""}
+                                    ouvertV2={ouvertV2}
+                                    fermeV2={fermeV2}
+                                    typeV2={selectedVideoV?.typeV || ""}
+                                    tailleV2={selectedVideoV?.tailleV || ""}
+                                    dureeV2={selectedVideoV?.durreeV || ""}
+                                />
+
                                 <div className="flex space-x-2 lg:ml-[2%]">
-                                    <Button className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                    <Button onClick={() => downloadSingleVideo(resultVideos[currentIndexVR].url, `video_compressée.${resultVideos[currentIndexVR].type}`)} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                         <HiDownload className="hidden lg:block" />
                                         {t("suppression.download")}
                                     </Button>

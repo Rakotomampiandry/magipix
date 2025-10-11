@@ -71,7 +71,7 @@ export function ModalCompression2({imgUrl2, ouvert2, ferme2, type2, taille2}: De
                 width={modalWidth}
             >
                 <div className="rounded-md h-[55vh] mt-[10%] lg:h-[53vh] md:h-[57vh]">
-                    <div className="bg-[#fafafa] w-full h-[52vh]">
+                    <div className="bg-[#fafafa] w-full h-[52vh] dark:bg-mainty rounded-lg">
                         <img src={imgUrl2} className="rounded-md object-contain h-[35vh] mx-auto px-[2%]" alt="image selectionnée" />
                         <p className="font-extrabold my-1 ml-[5%] lg:mt-2">MagiPix</p>
                         <p className="text-[11px] opacity-75 ml-[5%] lg:text-[12px] lg:mb-1">Détail d'image envoyé avant le traitement du compression</p>

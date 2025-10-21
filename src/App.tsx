@@ -16,6 +16,7 @@ import Resultat from "./app/component/resultat/resultat";
 import { BsLightbulb } from "react-icons/bs";
 import Login from "./app/login/login";
 import Detail from "./app/component/modal/detail";
+import { Spiner } from "./app/component/spiner/spiner";
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
         <Route path="/employe" element={<Employe />} />
         <Route path="/resultat" element={<Resultat  icon={<BsLightbulb />} title="" description="" iconBg="" iconColor="" footerColor=""/>} />
         <Route path="/qualite" element={<Qualite label1="" label2="" lable3=""/>} />
+         {/* <Route path="/spiner" element={<Spiner />} /> */}
         {/* <Route path="/boutton" element={<Boutton />} /> */}
         {/* <Route path="/detail" element={<Detail imageUrl="" open="" onClose=""/>} /> */}
       </Routes>

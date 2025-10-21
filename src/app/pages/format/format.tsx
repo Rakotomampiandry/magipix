@@ -49,9 +49,9 @@ export default function Format() {
                 <h2 className="text-[11px] text-center px-[5%] mt-[1%] opacity-70 lg:text-[12px] lg:mt-0 lg:px-[35%] md:mt-0 md:px-[25%] dark:text-[#fafafa] transition duration-500">{t("suppression.sous_titre")}</h2>
             </section>
 
-            <section id="corps" className="mt-[5%] px-[5%] opacity-70 lg:mt-[2%] md:mt-[-2%]">
+            <section id="corps" className="mt-[5%] px-[5%] lg:mt-[2%] md:mt-[-2%]">
                 {/* Onglets */}
-                <div className="flex justify-center space-x-[2%] mb-6 transition duration-300 mt-[4vh]">
+                <div className="flex justify-center space-x-[2%] mb-6 transition duration-300 mt-[4vh] opacity-70">
                     <button
                         className={`pb-2 ${activeTab === "single"
                             ? "text-mena border-b-2 border-mena font-bold transition duration-300 text-[12px] lg:text-[15px]"
@@ -96,7 +96,7 @@ export default function Format() {
                                     onChange={handleFileChange}
                                 />
 
-                                <div className="flex space-x-1">
+                                <div className="flex space-x-1 opacity-70">
                                     <Button
                                         className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
                                         onClick={handleButtonClick}
@@ -151,7 +151,7 @@ export default function Format() {
                                 />
 
 
-                                <div className="flex space-x-1">
+                                <div className="flex space-x-1 opacity-70">
                                     <Button
                                         className="bg-maintso text-[12px] rounded-xl text-white font-semibold w-full mt-2 lg:w-[50%] lg:ml-[48%] lg:text-[14px] lg:mt-[2%] md:w-[80%] md:ml-[20%] dark:bg-black dark:border-none transition duration-500"
                                         onClick={handleButtonClick}
@@ -186,7 +186,7 @@ export default function Format() {
                 {/* Extrait d'image ou video selon l'onglet */}
                 {activeTab === "single" && (
                     <div className="mt-3 lg:mt-[2%] md:mt-[5%]">
-                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500"> {t("suppression.tryPhotos")}</p>
+                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500 opacity-70"> {t("suppression.tryPhotos")}</p>
                         <div className="w-full justify-center  mt-2 flex space-x-1 py-1 px-1">
                             <img src="../images/compression/comp2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 1" />
                             <img src="../images/compression/comp3.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'image, image 2" />
@@ -197,7 +197,7 @@ export default function Format() {
 
                 {activeTab === "multiple" && (
                     <div className="mt-3 lg:mt-[2%] md:mt-[5%]">
-                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500"> {t("suppression.tryVideos")}</p>
+                        <p className="text-center font-bold text-[14px] dark:text-white transition duration-500 opacity-70"> {t("suppression.tryVideos")}</p>
                         <div className="w-full justify-center  mt-2 flex space-x-1 py-1 px-1">
                             <img src="../images/compression/comp2.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'video, video 1" />
                             <img src="../images/compression/comp3.jpg" className="rounded-md w-[15%] h-[6vh] lg:w-[4%] lg:h-[7vh] md:w-[7%] md:h-[4vh]" alt="essaye pour l'video, video 2" />

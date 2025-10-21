@@ -15,7 +15,8 @@ import Employe from "../../component/employe/employe";
 import Footer from "../../component/footer/footer";
 import { useTranslation } from "react-i18next";
 import Detail, { Detail2 } from "../../component/modal/detail";
-import { backned, input, telechargement } from "../../logique/suppression/suppressionImage";
+import { backend, input, telechargement } from "../../logique/suppression/suppressionImage";
+import { Spiner } from "../../component/spiner/spiner";
 
 export default function Supression() {
     const [file, setFile] = useState<File | null>(null);
@@ -28,6 +29,9 @@ export default function Supression() {
     const [preview, setPreview] = useState<string | null>(null);
     const [result, setResult] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const [loading, setLoading] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const [showImage, setShowImage] = useState(false);
 
     // modal detail image
     const [open, setOpen] = useState(false);
@@ -48,9 +52,12 @@ export default function Supression() {
     });
 
     // Traitement backend pour suppression du fond
-    const {handleRemoveBg} = backned({
+    const { handleRemoveBg } = backend({
         file,
-        setResult
+        setResult,
+        setLoading,
+        setProgress,
+        setShowImage
     })
 
     // telechargement d'image apres suppression du fond
@@ -154,18 +161,22 @@ export default function Supression() {
                         {/* Résultat */}
                         <div className="w-full">
                             <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                {result ? (
+                                {loading ? (
+                                    <Spiner progress={progress}/>
+                                ) : result ? (
                                     <div className="bg-[url('../images/autre/fonde.png')] bg-cover bg-center dark:bg-[url('../images/autre/fondark.jpg')]">
                                         <img
                                             src={result}
-                                            alt="Résultat" className="object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer"
+                                            alt="Résultat"
+                                            // className="object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer"
+                                            className={`object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer transition duration-500 ${
+                                            showImage ? "opacity-100" : "opacity-0" }`}
                                             onClick={() => {
                                                 setSelectedImage2(result);
-                                                setOuvert(true)
+                                                setOuvert(true);
                                             }}
                                         />
                                     </div>
-
                                 ) : (
                                     <HiOutlinePhotograph className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
                                 )}

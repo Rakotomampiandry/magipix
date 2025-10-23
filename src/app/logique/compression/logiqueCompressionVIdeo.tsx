@@ -80,13 +80,32 @@ interface VideoInfo {
 interface DetailBackendVideo {
   filesV: File[] | null;
   setResultaV: (values: VideoInfo[]) => void;
+  setLoading: (value: boolean) => void;
+  setProgress: (value: number) => void;
+  setShowImage: (value: boolean) => void; 
 }
 
-export function backendCompressVideo({ filesV, setResultaV }: DetailBackendVideo) {
+export function backendCompressVideo({
+  filesV,
+  setResultaV,
+  setLoading,
+  setProgress,
+  setShowImage,
+}: DetailBackendVideo) {
   const handleCompressV = async () => {
     if (!filesV || filesV.length === 0) return;
 
+    setLoading(true);
+    setProgress(0);
+    setShowImage(false);
+
     try {
+      // 🔹 Simulation de progression fluide (upload/travail)
+      for (let i = 0; i <= 99; i += 1) {
+        await new Promise((res) => setTimeout(res, 100));
+        setProgress(i);
+      }
+
       const filePaths = await compressionVideos(filesV);
       const videoInfos: VideoInfo[] = [];
 
@@ -95,8 +114,10 @@ export function backendCompressVideo({ filesV, setResultaV }: DetailBackendVideo
         const response = await fetch(fullUrl);
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
+
         const taille = (blob.size / 1024 / 1024).toFixed(2) + " Mo";
 
+        // 🔹 Calculer la durée de la vidéo
         const duree = await new Promise<string>((resolve) => {
           const videoEl = document.createElement("video");
           videoEl.src = url;
@@ -117,13 +138,20 @@ export function backendCompressVideo({ filesV, setResultaV }: DetailBackendVideo
 
       setResultaV(videoInfos);
 
-      // 🔹 Télécharger automatiquement la première vidéo
+      // 🔹 Télécharger automatiquement la première vidéo compressée
       if (videoInfos.length > 0) {
         const firstVideo = videoInfos[0];
         downloadSingleVideo(firstVideo.url, `video_compressée.${firstVideo.type}`);
       }
+
+      // 🔹 Finir la progression et afficher
+      setProgress(100);
+      setTimeout(() => setShowImage(true), 150);
     } catch (err) {
       console.error("Erreur compression vidéo :", err);
+      setProgress(0);
+    } finally {
+      setLoading(false);
     }
   };
 

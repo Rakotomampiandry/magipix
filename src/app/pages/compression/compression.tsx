@@ -16,6 +16,7 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import ModalCompression, { ModalCompression2 } from "../../component/modal/modalCompression";
 import { backendCompressVideo, downloadSingleVideo, inputVideo } from "../../logique/compression/logiqueCompressionVIdeo";
 import ModalCompressionV, { ModalCompressionV2 } from "../../component/modal/modalCompressionVideo";
+import { Spiner } from "../../component/spiner/spiner";
 
 interface ImageInfo {
     url: string | null;
@@ -44,6 +45,9 @@ export default function Compression() {
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [infos, setInfos] = useState<{ type: string; taille: string }[]>([]);
     const [resultas, setResultas] = useState<ImageInfo[]>([]);
+    const [progress, setProgress] = useState(0);
+    const [showImage, setShowImage] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     // Modal
     const [ouvert, setOuvert] = useState(false)
@@ -105,7 +109,10 @@ export default function Compression() {
     //traitement backend
     const { handleCompress } = backendCompress({
         files,
-        setResultas
+        setResultas,
+        setLoading,
+        setProgress,
+        setShowImage
     })
 
     // telechagemnet 
@@ -188,11 +195,14 @@ export default function Compression() {
         { url: string; type: string; taille: string; duree?: string }[]
     >([]);
 
-// Traitement backend
-  const { handleCompressV } = backendCompressVideo({
-    filesV,
-    setResultaV: setResultVideos,
-  });
+    // Traitement backend
+    const { handleCompressV } = backendCompressVideo({
+        filesV,
+        setResultaV: setResultVideos,
+        setLoading,
+        setProgress,
+        setShowImage
+    });
 
 
 
@@ -340,6 +350,7 @@ export default function Compression() {
                                     ferme={ferme}
                                     type={selectedImage?.type || ""}
                                     taille={selectedImage?.taille || ""}
+                                    titre="compression"
                                 />
 
                                 <div className="flex space-x-1 opacity-70">
@@ -357,13 +368,16 @@ export default function Compression() {
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                    {resultas && resultas.length > 0 ? (
+                                    {loading ? (
+                                        <Spiner progress={progress} />
+                                    ) : resultas && resultas.length > 0 ? (
                                         <>
                                             {/* Image courante */}
                                             <img
                                                 src={resultas[currentIndexR]?.url || ""}
                                                 alt={`Aperçu ${currentIndexR + 1}`}
-                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
+                                                className={`object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer transition duration-500 ${showImage ? "opacity-100" : "opacity-0"
+                                                    }`}
                                                 onClick={() => {
                                                     setOuvert2(true);
                                                     setSelectedImage({
@@ -375,7 +389,7 @@ export default function Compression() {
                                             />
 
                                             {/* Flèche gauche */}
-                                            {results.length > 1 && (
+                                            {resultas.length > 1 && (
                                                 <button
                                                     onClick={handlePrevR}
                                                     className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[52%] transition duration-150"
@@ -385,7 +399,7 @@ export default function Compression() {
                                             )}
 
                                             {/* Flèche droite */}
-                                            {results.length > 1 && (
+                                            {resultas.length > 1 && (
                                                 <button
                                                     onClick={handleNextR}
                                                     className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[27%] md:p-2 transition duration-150"
@@ -397,6 +411,7 @@ export default function Compression() {
                                     ) : (
                                         <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
+
                                 </div>
 
                                 <ModalCompression2
@@ -408,7 +423,7 @@ export default function Compression() {
                                 />
 
                                 <div className="flex space-x-2 lg:ml-[2%]">
-                                    <Button onClick={handleDownload} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                    <Button onClick={handleDownload} disabled={!resultas[currentIndexR]} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                         <HiDownload className="hidden lg:block" />
                                         {t("suppression.download")}
                                     </Button>
@@ -505,40 +520,42 @@ export default function Compression() {
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                    {resultVideos && resultVideos.length > 0 ? (
+                                    {loading ? (
+                                        <Spiner progress={progress} />
+                                    ) : resultVideos && resultVideos.length > 0 ? (
                                         <>
-                                            {/* Image courante */}
-                                            <video
-                                                src={resultVideos[currentIndexVR].url}
-                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
-                                                controls
-                                                onClick={() => {
-                                                    {
-                                                        setOuvertV2(true)
-                                                    };
-                                                    setSelectedVideoV({
-                                                        urlV: resultVideos[currentIndexVR].url,
-                                                        typeV: resultVideos[currentIndexVR]?.type || "",
-                                                        tailleV: resultVideos[currentIndexVR]?.taille || "",
-                                                        durreeV: resultVideos[currentIndexVR]?.duree || ""
-                                                    });
-                                                }}
-                                            />
+                                            <div className="bg-[url('../images/autre/fonde.png')] bg-cover bg-center dark:bg-[url('../images/autre/fondark.jpg')] transition duration-500">
+                                                <video
+                                                    src={resultVideos[currentIndexVR].url}
+                                                    controls
+                                                    className={`object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer transition duration-500 ${showImage ? "opacity-100" : "opacity-0"
+                                                        }`}
+                                                    onClick={() => {
+                                                        setOuvertV2(true);
+                                                        setSelectedVideoV({
+                                                            urlV: resultVideos[currentIndexVR].url,
+                                                            typeV: resultVideos[currentIndexVR]?.type || "",
+                                                            tailleV: resultVideos[currentIndexVR]?.taille || "",
+                                                            durreeV: resultVideos[currentIndexVR]?.duree || "",
+                                                        });
+                                                    }}
+                                                />
+                                            </div>
 
-                                            {/* Flèche gauche */}
-                                            {resultaV.length > 1 && (
+                                            {/* 🔹 Flèche gauche */}
+                                            {resultVideos.length > 1 && (
                                                 <button
-                                                    onClick={handlePrev}
+                                                    onClick={handlePrevVR}
                                                     className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
                                                 >
                                                     <FaChevronLeft className="text-[8px] md:text-[10px]" />
                                                 </button>
                                             )}
 
-                                            {/* Flèche droite */}
-                                            {resultaV.length > 1 && (
+                                            {/* 🔹 Flèche droite */}
+                                            {resultVideos.length > 1 && (
                                                 <button
-                                                    onClick={handleNext}
+                                                    onClick={handleNextVR}
                                                     className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
                                                 >
                                                     <FaChevronRight className="text-[8px] md:text-[10px]" />
@@ -548,6 +565,7 @@ export default function Compression() {
                                     ) : (
                                         <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
+
                                 </div>
 
                                 <ModalCompressionV2
@@ -560,7 +578,7 @@ export default function Compression() {
                                 />
 
                                 <div className="flex space-x-2 lg:ml-[2%]">
-                                    <Button onClick={() => downloadSingleVideo(resultVideos[currentIndexVR].url, `video_compressée.${resultVideos[currentIndexVR].type}`)} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                    <Button disabled={!resultVideos[currentIndexVR]} onClick={() => downloadSingleVideo(resultVideos[currentIndexVR].url, `video_compressée.${resultVideos[currentIndexVR].type}`)} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                         <HiDownload className="hidden lg:block" />
                                         {t("suppression.download")}
                                     </Button>

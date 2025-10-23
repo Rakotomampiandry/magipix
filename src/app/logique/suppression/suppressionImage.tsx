@@ -10,40 +10,18 @@ interface Detail {
 }
 
 export function input({ setFile, setResult, setPreview }: Detail) {
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
     if (!selectedFile) return;
 
     try {
-      let fileToUse = selectedFile;
-      let previewUrl: string;
-
-      // Vérifier si c'est un fichier HEIC/HEIF
-      if (selectedFile.type === "image/heic" || selectedFile.type === "image/heif") {
-        const convertedBlob = await heic2any({ blob: selectedFile, toType: "image/png" }) as Blob;
-
-        // Créer un nouveau File avec type correct
-        fileToUse = new File(
-          [convertedBlob],
-          selectedFile.name.replace(/\.[^.]+$/, ".png"),
-          { type: "image/png" }
-        );
-
-        // Créer URL pour prévisualisation
-        previewUrl = URL.createObjectURL(convertedBlob);
-      } else {
-        // JPEG / PNG classiques
-        previewUrl = URL.createObjectURL(selectedFile);
-      }
-
-      // Mettre à jour le state
-      setFile(fileToUse);
+      const previewUrl = URL.createObjectURL(selectedFile);
+      setFile(selectedFile);
       setPreview(previewUrl);
       setResult(null);
-
     } catch (err) {
-      console.error("Erreur conversion HEIC:", err);
-      alert("Impossible de prévisualiser l'image. Format non supporté.");
+      console.error("Erreur lors de la préparation de la prévisualisation :", err);
+      alert("Impossible de prévisualiser l'image.");
     }
   };
 

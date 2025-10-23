@@ -9,33 +9,64 @@ import { BsLightbulb } from "react-icons/bs";
 import { CgOptions, CgTime } from "react-icons/cg";
 import Employe from "../../component/employe/employe";
 import Footer from "../../component/footer/footer";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { inpute } from "../../logique/format/logiqueFormatImage";
+import ModalCompression from "../../component/modal/modalCompression";
+import { ModalFormat } from "../../component/modal/modalFormat";
 
 export default function Format() {
     /* état de l’onglet actif : "single" ou "multiple"*/
     const [activeTab, setActiveTab] = useState<"single" | "multiple">("single");
 
-    const [preview, setPreview] = useState<string | null>(null);
+    const [files, setFiles] = useState<File[] | null>(null);
+    const [results, setResults] = useState<(string | null)[]>([]);
+    const [previews, setPreviews] = useState<string[] | null>(null);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const [infos, setInfos] = useState<{ type: string; taille: string }[]>([]);
 
-    // Ouvrir le sélecteur de fichiers quand on clique sur le bouton
-    const handleButtonClick = () => {
-        fileInputRef.current?.click();
-    };
-
-    // Gérer le choix du fichier et générer l’aperçu (image)
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                setPreview(reader.result as string);
-            };
-            reader.readAsDataURL(file); // conversion image → base64
-        }
-    };
+    // Modal
+    const [ouvert, setOuvert] = useState(false)
+    const [mivoha, setMivoha] = useState(false)
+    const mihidy = ()=> {setMivoha(false)}
+    const ferme = () => { setOuvert(false) }
+    const [ouvert2, setOuvert2] = useState(false)
+    const ferme2 = () => { setOuvert2(false) }
+    const [selectedImage, setSelectedImage] = useState<{
+        url: string;
+        type: string;
+        taille: string;
+    } | null>(null);
 
     //Transaction
     const { t } = useTranslation();
+
+    // next et preuve
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const handlePrev = () => {
+        if (!previews) return;
+        setCurrentIndex((prev) => (prev === 0 ? previews.length - 1 : prev - 1));
+    };
+
+    const handleNext = () => {
+        if (!previews) return;
+        setCurrentIndex((prev) => (prev === previews.length - 1 ? 0 : prev + 1));
+    };
+
+    // Iput image
+    const handleButtonClick = () => fileInputRef.current?.click();
+    const { handleFileChange } = inpute({
+        setFiles,
+        setResults,
+        setPreviews,
+         setInfos: (infosArray) => {
+            const infosAvecTypeCourt = infosArray.map(info => ({
+                type: info.type.split("/")[1] || "",
+                taille: info.taille,
+            }));
+            setInfos(infosAvecTypeCourt);
+        },
+        setMivoha
+    });
 
     return (
         <div className=" dark:bg-maintyfond transition duration-500">
@@ -81,8 +112,46 @@ export default function Format() {
                         <div className="flex space-x-1 md:space-x-3">
                             <div className="w-full h-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
-                                    {preview ? (
-                                        <img src={preview} alt="Aperçu" className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    {previews && previews.length > 0 ? (
+                                        <>
+                                            {/* Image courante */}
+                                            <img
+                                                src={previews[currentIndex]}
+                                                alt={`Aperçu ${currentIndex + 1}`}
+                                                className="object-contain w-full h-[20vh] lg:h-[32vh] transition-all duration-500 cursor-pointer"
+                                                onClick={() => {
+                                                    {
+                                                        setOuvert(true)
+                                                    };
+                                                    setSelectedImage({
+                                                        url: previews[currentIndex],
+                                                        type: infos[currentIndex]?.type || "",
+                                                        taille: infos[currentIndex]?.taille || "",
+                                                    });
+                                                }
+                                                }
+                                            />
+
+                                            {/* Flèche gauche */}
+                                            {previews.length > 1 && (
+                                                <button
+                                                    onClick={handlePrev}
+                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[27%] transition duration-150"
+                                                >
+                                                    <FaChevronLeft className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+
+                                            {/* Flèche droite */}
+                                            {previews.length > 1 && (
+                                                <button
+                                                    onClick={handleNext}
+                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[52%] md:p-2 transition duration-150"
+                                                >
+                                                    <FaChevronRight className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+                                        </>
                                     ) : (
                                         <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
@@ -91,6 +160,7 @@ export default function Format() {
                                 <input
                                     type="file"
                                     accept="image/*"
+                                    multiple
                                     ref={fileInputRef}
                                     style={{ display: "none" }}
                                     onChange={handleFileChange}
@@ -108,6 +178,17 @@ export default function Format() {
                                     </Button>
                                 </div>
                             </div>
+
+                            <ModalCompression
+                                imgUrl={selectedImage?.url || ""}
+                                ouvert={ouvert}
+                                ferme={ferme}
+                                type={selectedImage?.type || ""}
+                                taille={selectedImage?.taille || ""}
+                                titre="convertion"
+                            />
+
+                            <ModalFormat mivoha={mivoha} mihidy={mihidy}/>
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
@@ -134,8 +215,8 @@ export default function Format() {
                         <div className="flex space-x-1 md:space-x-3">
                             <div className="w-full h-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[48%] md:w-[80%] md:ml-[20%] dark:bg-mainty transition duration-500">
-                                    {preview ? (
-                                        <video src={preview} className="object-contain w-full h-[20vh] lg:h-[32vh]" />
+                                    {previews ? (
+                                        <video src={"previews"} className="object-contain w-full h-[20vh] lg:h-[32vh]" />
                                     ) : (
                                         <MdOutlineSlowMotionVideo className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
                                     )}
@@ -149,7 +230,6 @@ export default function Format() {
                                     style={{ display: "none" }}
                                     onChange={handleFileChange}
                                 />
-
 
                                 <div className="flex space-x-1 opacity-70">
                                     <Button

@@ -41,3 +41,15 @@ main{
   backdrop-filter: blur(6px);
   background-color: rgba(0, 0, 0, 0.3); /* pour garder un effet sombre léger */
 }
+
+/* personnalisation du radio boutton */
+/* Fichier global.css ou styles/globals.css */
+.ant-radio-checked .ant-radio-inner {
+  border-color: #F74545 !important; /* Couleur de bordure (rouge) */
+  background-color: #F74545 !important; /* Couleur du rond intérieur */
+  opacity: 0.7;
+}
+
+.ant-radio:hover .ant-radio-inner {
+  border-color: #ef4444 !important;
+}

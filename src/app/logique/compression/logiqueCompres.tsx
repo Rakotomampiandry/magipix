@@ -58,14 +58,27 @@ interface ImageInfo {
 interface DetailBackend {
   files: File[] | null;
   setResultas: (values: ImageInfo[]) => void; // tableau d'infos complètes
+  setLoading: (value: boolean) => void;
+  setProgress: (value: number) => void;
+  setShowImage: (value: boolean) => void; 
 }
 
-export function backendCompress({ files, setResultas }: DetailBackend) {
+export function backendCompress({ files, setResultas, setProgress, setShowImage, setLoading }: DetailBackend) {
   const handleCompress = async () => {
     if (!files) return;
-    try {
-      const filePaths = await compressionImages(files);
+    setLoading(true);
+    setProgress(0);
+    setShowImage(false);
 
+    try {
+      // Simulation fluide de la progression (0 → 99%)
+      for (let i = 0; i <= 99; i += 1) {
+        await new Promise((res) => setTimeout(res, 5));
+        setProgress(i);
+      }
+
+      // Appel du backend pour la compression
+      const filePaths = await compressionImages(files);
       const imageInfos: ImageInfo[] = [];
 
       // Si le backend renvoie un ZIP
@@ -80,7 +93,6 @@ export function backendCompress({ files, setResultas }: DetailBackend) {
           const file = zip.files[filename];
           if (!file) continue;
 
-          // Extraire chaque fichier image en blob
           const content = await file.async("blob");
           const url = URL.createObjectURL(content);
 
@@ -93,14 +105,13 @@ export function backendCompress({ files, setResultas }: DetailBackend) {
           });
         }
       } else {
-        // Sinon ce sont juste des images directes
+        // Sinon ce sont des images directes
         for (const path of filePaths) {
           const fullUrl = `${BASE_URL}${path}`;
-
           const response = await fetch(fullUrl);
           const blob = await response.blob();
 
-          const taille = (blob.size / 1024/1024).toFixed(2) + " Mo";
+          const taille = (blob.size / 1024 / 1024).toFixed(2) + " Mo";
 
           imageInfos.push({
             url: fullUrl,
@@ -110,14 +121,23 @@ export function backendCompress({ files, setResultas }: DetailBackend) {
         }
       }
 
+      // Mettre les résultats dans le state
       setResultas(imageInfos);
+
+      // Terminer proprement la progression
+      setProgress(100);
+      setTimeout(() => setShowImage(true), 100);
+
     } catch (err) {
-      console.error("Erreur compression:", err);
+      console.error("Erreur compression :", err);
+      setProgress(0);
+    } finally {
+      setLoading(false);
     }
   };
+
   return { handleCompress };
 }
-
 
 //telechargement du resultat
 interface TelechargeImageInfo {

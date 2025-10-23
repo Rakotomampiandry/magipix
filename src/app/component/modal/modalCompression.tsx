@@ -6,12 +6,13 @@ interface DetailModalProps {
     ouvert: boolean;
     ferme: () => void;
     type: string;
-    taille: string
+    taille: string;
+    titre: string
 }
 
 const { useBreakpoint } = Grid;
 
-export default function ModalCompression({ imgUrl, ouvert, ferme, type, taille }: DetailModalProps) {
+export default function ModalCompression({ imgUrl, ouvert, ferme, type, taille, titre }: DetailModalProps) {
     const screens = useBreakpoint();
     const modalWidth = screens.lg ? 400 : screens.sm ? 500 : "90%";
     return (
@@ -28,7 +29,7 @@ export default function ModalCompression({ imgUrl, ouvert, ferme, type, taille }
                     <div className="bg-[#fafafa] rounded-lg w-full h-[52vh] dark:bg-mainty">
                         <img src={imgUrl} className="rounded-md object-contain h-[35vh] mx-auto px-[2%]" alt="image selectionnée" />
                         <p className="font-extrabold my-1 ml-[5%] lg:mt-2">MagiPix</p>
-                        <p className="text-[11px] opacity-75 ml-[5%] lg:text-[12px] lg:mb-1">Détail d'image envoyé avant le traitement du compression</p>
+                        <p className="text-[11px] opacity-75 ml-[5%] lg:text-[12px] lg:mb-1">Détail d'image envoyé avant le traitement du {titre}</p>
                         <table className="mt-1 mx-auto">
                             <tr className="text-[12px] lg:text-[12px] md:text-[12px] dark:text-[#fafafa] transition duration-500">
                                 <th className="border-r-2 font-semibold px-3">Original</th>

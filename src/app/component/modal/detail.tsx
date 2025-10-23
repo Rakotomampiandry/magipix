@@ -54,7 +54,6 @@ export default function Detail({ imageUrl, open, onClose, action, ondelete, onPr
                 open={open}
                 onCancel={onClose}
                 footer={null}
-                className="dark:bg-maintyfond"
                 width={modalWidth}
             >
                 <div className="h-[45vh] mt-[10%] lg:h-[65vh] md:h-[60vh]">
@@ -111,7 +110,6 @@ export function Detail2({ imageUrl2, ouvert, ferme, save, onPreview2 }: DetailMo
                 open={ouvert}
                 onCancel={ferme}
                 footer={null}
-                className="dark:bg-maintyfond"
                 width={modalWidth}
             >
                 <div className="rounded-md h-[45vh] mt-[10%] lg:h-[65vh] md:h-[57vh]">

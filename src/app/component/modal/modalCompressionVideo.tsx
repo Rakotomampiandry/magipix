@@ -22,7 +22,6 @@ export default function ModalCompressionV({ imgUrlV, ouvertV, fermeV, typeV, tai
                 open={ouvertV}
                 onCancel={fermeV}
                 footer={null}
-                className="dark:bg-maintyfond"
                 width={modalWidth}
             >
                 <div className="rounded-md h-[55vh] mt-[10%] lg:h-[53vh] md:h-[57vh]">
@@ -68,7 +67,6 @@ export function ModalCompressionV2({imgUrlV2, ouvertV2, fermeV2, typeV2, tailleV
                 open={ouvertV2}
                 onCancel={fermeV2}
                 footer={null}
-                className="dark:bg-maintyfond"
                 width={modalWidth}
             >
                 <div className="rounded-md h-[55vh] mt-[10%] lg:h-[53vh] md:h-[57vh]">

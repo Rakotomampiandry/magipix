@@ -17,9 +17,11 @@ import { BsLightbulb } from "react-icons/bs";
 import Login from "./app/login/login";
 import Detail from "./app/component/modal/detail";
 import { Spiner } from "./app/component/spiner/spiner";
+import { CustomToastContainer } from "./app/component/message/message";
 
-function App() {
+function App({ children }) {
   return (
+    <>
     <Router>
       <Routes>
         {/* page */}
@@ -44,6 +46,13 @@ function App() {
         {/* <Route path="/detail" element={<Detail imageUrl="" open="" onClose=""/>} /> */}
       </Routes>
     </Router>
+
+        
+         
+      {children}
+      <CustomToastContainer />
+    </>
+
   );
 }
 

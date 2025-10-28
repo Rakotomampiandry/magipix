@@ -10,9 +10,17 @@ import { CgOptions, CgTime } from "react-icons/cg";
 import Employe from "../../component/employe/employe";
 import Footer from "../../component/footer/footer";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { inpute } from "../../logique/format/logiqueFormatImage";
-import ModalCompression from "../../component/modal/modalCompression";
+import { backendFormat, DownloadFormat, inpute } from "../../logique/format/logiqueFormatImage";
+import ModalCompression, { ModalCompression2 } from "../../component/modal/modalCompression";
 import { ModalFormat } from "../../component/modal/modalFormat";
+import { Spiner } from "../../component/spiner/spiner";
+import { AlertInfo, MessageInfo, showToast } from "../../component/message/message";
+
+interface ImageInfo {
+    url: string | null;
+    type: string;
+    taille: string;
+}
 
 export default function Format() {
     /* état de l’onglet actif : "single" ou "multiple"*/
@@ -23,14 +31,21 @@ export default function Format() {
     const [previews, setPreviews] = useState<string[] | null>(null);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [infos, setInfos] = useState<{ type: string; taille: string }[]>([]);
+    const [resultas, setResultas] = useState<ImageInfo[]>([]);
+    const [progress, setProgress] = useState(0);
+    const [showImage, setShowImage] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [targetFormat, setTargetFormat] = useState<string>("jpeg");
 
     // Modal
     const [ouvert, setOuvert] = useState(false)
     const [mivoha, setMivoha] = useState(false)
-    const mihidy = ()=> {setMivoha(false)}
+    const mihidy = () => { setMivoha(false) }
     const ferme = () => { setOuvert(false) }
     const [ouvert2, setOuvert2] = useState(false)
     const ferme2 = () => { setOuvert2(false) }
+    const [ouvertM, setOuvertM] = useState(false)
+    const fermeM = () => { setOuvertM(false) }
     const [selectedImage, setSelectedImage] = useState<{
         url: string;
         type: string;
@@ -42,6 +57,8 @@ export default function Format() {
 
     // next et preuve
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [currentIndexR, setCurrentIndexR] = useState(0);
+
     const handlePrev = () => {
         if (!previews) return;
         setCurrentIndex((prev) => (prev === 0 ? previews.length - 1 : prev - 1));
@@ -52,13 +69,37 @@ export default function Format() {
         setCurrentIndex((prev) => (prev === previews.length - 1 ? 0 : prev + 1));
     };
 
-    // Iput image
+    const handlePrevR = () => {
+        if (!resultas) return;
+        setCurrentIndexR((prev) => (prev === 0 ? resultas.length - 1 : prev - 1))
+    }
+
+    const handleNextR = () => {
+        if (!resultas) return;
+        setCurrentIndexR((prev) => (prev === resultas.length - 1 ? 0 : prev + 1));
+    };
+
+    // SWEET ALERTE
+    const { showAlert } = AlertInfo({
+        title: `<p className="text-[6px]">Information sur le resultat</p>`,
+        text: "L’image a été convertie en HEIF, prête à être téléchargée ou partagée, mais non affichable sur le navigateur.",
+        icon: "info",
+    });
+
+    // Tosaty
+    const handleSuccess = () => {
+        showToast("L’image a été convertie en HEIF, prête à être téléchargée ou partagée, mais non affichable sur le navigateur !", "info");
+    };
+
+    // Message personnaliser
+
+    // Imput image
     const handleButtonClick = () => fileInputRef.current?.click();
     const { handleFileChange } = inpute({
         setFiles,
         setResults,
         setPreviews,
-         setInfos: (infosArray) => {
+        setInfos: (infosArray) => {
             const infosAvecTypeCourt = infosArray.map(info => ({
                 type: info.type.split("/")[1] || "",
                 taille: info.taille,
@@ -67,6 +108,20 @@ export default function Format() {
         },
         setMivoha
     });
+
+    // Traitement backend
+    const { handleFormat } = backendFormat({
+        files,
+        setResultas,
+        targetFormat,
+        setProgress,
+        setShowImage,
+        setLoading,
+        setOuvertM
+    })
+
+    // telechargement
+    const { handleDownload } = DownloadFormat(resultas as any);
 
     return (
         <div className=" dark:bg-maintyfond transition duration-500">
@@ -185,24 +240,83 @@ export default function Format() {
                                 ferme={ferme}
                                 type={selectedImage?.type || ""}
                                 taille={selectedImage?.taille || ""}
-                                titre="convertion"
+                                titre="avant le traitement du conversion"
                             />
 
-                            <ModalFormat mivoha={mivoha} mihidy={mihidy}/>
+                            <ModalFormat
+                                mivoha={mivoha}
+                                mihidy={mihidy}
+                                setTargetFormat={setTargetFormat}
+                                onConfirm={handleFormat}
+                            />
 
                             <div className="w-full">
                                 <div className="bg-[#fafafa] w-full h-[20vh] rounded-xl grid place-items-center lg:h-[35vh] lg:w-[50%] lg:ml-[2%] md:w-[80%] dark:bg-mainty transition duration-500">
-                                    <HiOutlinePhotograph className="text-[12vh] opacity-10 dark:text-[#fafafa]" />
+                                    {loading ? (
+                                        <Spiner progress={progress} />
+                                    ) : resultas && resultas.length > 0 ? (
+                                        <>
+                                            {/* Image courante */}
+                                            <img
+                                                src={resultas[currentIndexR]?.url || ""}
+                                                alt={`Aperçu ${currentIndexR + 1}`}
+                                                className={`object-contain w-full h-[20vh] lg:h-[32vh] cursor-pointer transition duration-500 ${showImage ? "opacity-100" : "opacity-0"
+                                                    }`}
+                                                onClick={() => {
+                                                    setOuvert2(true);
+                                                    setSelectedImage({
+                                                        url: resultas[currentIndexR]?.url || "",
+                                                        type: resultas[currentIndexR]?.type || "",
+                                                        taille: resultas[currentIndexR]?.taille || "",
+                                                    });
+                                                }}
+                                            />
+
+                                            {/* Flèche gauche */}
+                                            {resultas.length > 1 && (
+                                                <button
+                                                    onClick={handlePrevR}
+                                                    className="absolute left-[7%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:left-[15%] md:p-2 lg:left-[52%] transition duration-150"
+                                                >
+                                                    <FaChevronLeft className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+
+                                            {/* Flèche droite */}
+                                            {resultas.length > 1 && (
+                                                <button
+                                                    onClick={handleNextR}
+                                                    className="absolute right-[50%] text-white bg-black/40 rounded-full p-1 hover:bg-black/70 md:right-[27%] md:p-2 transition duration-150"
+                                                >
+                                                    <FaChevronRight className="text-[8px] md:text-[10px]" />
+                                                </button>
+                                            )}
+                                        </>
+                                    ) : (
+                                        <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
+                                    )}
                                 </div>
 
+                                <ModalCompression2
+                                    imgUrl2={selectedImage?.url || ""}
+                                    ouvert2={ouvert2}
+                                    ferme2={() => setOuvert2(false)}
+                                    type2={selectedImage?.type || ""}
+                                    taille2={selectedImage?.taille || ""}
+                                    titre2="conversion"
+                                    tableaux="convertie"
+                                />
+
                                 <div className="flex space-x-2 lg:ml-[2%]">
-                                    <Button className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
+                                    <Button onClick={handleDownload} disabled={!resultas[currentIndexR]} className="mt-2 rounded-xl font-semibold text-[12px] border-1 text bg-blue-700 text-white lg:w-[42%] lg:text-[14px] lg:mt-[2%] md:w-[65%] dark:bg-mainty dark:text-white dark:border-none transition duration-500">
                                         <HiDownload className="hidden lg:block" />
                                         {t("suppression.download")}
                                     </Button>
-                                    <Button className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 dark:border-none">
+                                    <Button onClick={()=>{setOuvertM(true)}} className="mt-2 rounded-xl border-maintso opacity-70 lg:mt-[2%] dark:bg-mainty dark:text-white transition duration-500 dark:border-none">
                                         <HiOutlineShare />
                                     </Button>
+
+                                    <MessageInfo titre="Information sur le resultat" text="L’image a été convertie en HEIF, prête à être téléchargée ou partagée, mais non affichable sur le navigateur."  ouvertM={ouvertM} fermeM={fermeM}/>
                                 </div>
                             </div>
                         </div>

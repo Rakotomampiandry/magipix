@@ -350,7 +350,7 @@ export default function Compression() {
                                     ferme={ferme}
                                     type={selectedImage?.type || ""}
                                     taille={selectedImage?.taille || ""}
-                                    titre="compression"
+                                    titre="avant la traitement du compression"
                                 />
 
                                 <div className="flex space-x-1 opacity-70">
@@ -411,7 +411,6 @@ export default function Compression() {
                                     ) : (
                                         <HiOutlinePhotograph className="text-[12vh] opacity-10 lg:flex lg:flex-col dark:text-[#fafafa]" />
                                     )}
-
                                 </div>
 
                                 <ModalCompression2
@@ -420,6 +419,8 @@ export default function Compression() {
                                     ferme2={() => setOuvert2(false)}
                                     type2={selectedImage?.type || ""}
                                     taille2={selectedImage?.taille || ""}
+                                    titre2="compression"
+                                    tableaux="compressé"
                                 />
 
                                 <div className="flex space-x-2 lg:ml-[2%]">
@@ -524,7 +525,7 @@ export default function Compression() {
                                         <Spiner progress={progress} />
                                     ) : resultVideos && resultVideos.length > 0 ? (
                                         <>
-                                            <div className="bg-[url('../images/autre/fonde.png')] bg-cover bg-center dark:bg-[url('../images/autre/fondark.jpg')] transition duration-500">
+                                            <div className="">
                                                 <video
                                                     src={resultVideos[currentIndexVR].url}
                                                     controls
